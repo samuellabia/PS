@@ -14,7 +14,7 @@ void raler (const char * msg)
 
 int  main (int argc,char *argv[])
 {
-    int fd1, fd2; //int pour les primitives systèmes
+    int fd1 , fd2; //int pour les primitives systèmes
     char c ; ssize_t n ;
     //on ouvre d'abord les fichiers
     fd1=open(argv[1],O_RDONLY); //ouverture des fichiers en mode lecture
