@@ -28,7 +28,7 @@ int  main (int argc,char *argv[])
             raler("erreur ouvertur de du fichier 2");
 
     }
-    taille=(int)argv[3];//je définis le troisème argument, la taill du buffer
+    taille=atoi(argv[3]);//je définis le troisème argument, la taill du buffer
 
     if (taille<1){
         raler("taille du buffer invalide");
@@ -37,9 +37,9 @@ int  main (int argc,char *argv[])
     char buffer[taille];
 
 
-    while ((n=read(fd1,*buffer,taille))>0){ //tant que l'on a pas encore lu tout le fichier
+    while ((n=read(fd1,buffer,taille))>0){ //tant que l'on a pas encore lu tout le fichier
                 //si l'écriture ne s'est pas bien passée,
-                if (write(fd2,*buffer,taille)==-1){
+                if (write(fd2,buffer,n)==-1){
                     raler("write");
                 }
     }
