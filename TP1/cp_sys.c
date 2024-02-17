@@ -14,8 +14,8 @@ void raler (const char * msg)
 
 int  main (int argc,char *argv[])
 {
-    int fd1 , fd2; //int pour les primitives systèmes
-    char c ; ssize_t n ;
+    int fd1 , fd2,taille; //int pour les primitives systèmes
+    ssize_t n ;
     //on ouvre d'abord les fichiers
     fd1=open(argv[1],O_RDONLY); //ouverture des fichiers en mode lecture
     if(fd1==-1)
@@ -28,9 +28,18 @@ int  main (int argc,char *argv[])
             raler("erreur ouvertur de du fichier 2");
 
     }
-    while ((n=read(fd1,&c,1))>0){ //tant que l'on a pas encore lu tout le fichier
+    taille=(int)argv[3];//je définis le troisème argument, la taill du buffer
+
+    if (taille<1){
+        raler("taille du buffer invalide");
+        
+    }
+    char buffer[taille];
+
+
+    while ((n=read(fd1,*buffer,taille))>0){ //tant que l'on a pas encore lu tout le fichier
                 //si l'écriture ne s'est pas bien passée,
-                if (write(fd2,&c,1)==-1){
+                if (write(fd2,*buffer,taille)==-1){
                     raler("write");
                 }
     }
