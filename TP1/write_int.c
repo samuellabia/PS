@@ -33,22 +33,27 @@ int main(int argc,char* argv[]){
         //pour ce faire, connaitre la taille du fichier
     taille=lseek(fd,0,SEEK_END);
 
-    lseek(fd,pos,SEEK_SET);
+    
     if (lseek(fd,pos,SEEK_SET)==-1){//
         raler("lseek");
     }
-    if (write(fd, &entier, sizeof(int64_t)) != sizeof(int64_t))
-    {
-        raler("Erreur lors de l'écriture dans le fichier");
-    }
+    
 
     if (pos>=taille){
+        //si la position est supérieure à la taille
+        lseek(fd,taille,SEEK_SET); //on déplace la tete à la fin du fichier 
+        while(pos>taille){ //on remplit le fichier avec des zéros 
         write(fd,&zero,sizeof(int64_t));
+        taille+=sizeof(int64_t); //jusqu'à atteindre la dite position
+        }
 
     }
-    else{
+    else{ //tant que la position est inférieure à la taille pas de souci
+        lseek(fd,pos,SEEK_SET);
         write(fd,&entier,sizeof(int64_t));
+        
     }
+    
     
     if (close(fd)==-1){
         raler("close");
