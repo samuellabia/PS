@@ -1,0 +1,7 @@
+EXO1
+On trouve struct stat dans le fichier man stat(2)
+2. l'attribut de la structure stat qui stocke les permissions du fichier est st_mode, pour les récupérer seules,il faut écrire stbuf.st_mode & 0777
+3. D'abord, il y a 3 types de permission, read représenté par 4, write par 2 et execute par 1.
+Ensuite, l'octal est une base qui admet des nombres contenant des chiffres de 0 à 7. Dans notre cas, le premier chiffre représente les permissions du propriétare, le deuxième, celles du groupe, le dernier, celles des autres utilisateurs
+Chaque chiffre représente la somme des droits des sur base des chiffres 1, 2 et 4
+ 4. Les macros POSIX pour vérifier le type de fichier sont S_IFREG, S_IFDIR, S_ISDIR et S_ISREG
