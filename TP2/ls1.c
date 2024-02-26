@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <dirent.h>
+#include <string.h>
 
 void raler (const char * msg)
 {
@@ -23,9 +24,10 @@ int main(void) {
         raler("opendir");
     }
 
-    while ((dir = readdir(d)) != NULL){
-        if (dir->d_name!="." && dir->d_name!=".." )
+    while ((dir = readdir(d)) != NULL){ //
+        if (strcmp(dir->d_name,".")!=0 && strcmp(dir->d_name!=".." )){
              printf("%s\n", dir->d_name);
+        }
     }
     closedir(d);
     return(0);
