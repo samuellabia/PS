@@ -25,7 +25,7 @@ int main(void) {
     }
 
     while ((dir = readdir(d)) != NULL){ //
-        if ((strcmp(dir->d_name,"."))!=0 && (strcmp(dir->d_name,".." ))!=0){
+        if ((dir->d_name[0]!='.') && (dir->d_name[1])!='.' ){
              printf("%s\n", dir->d_name);
         }
     }
