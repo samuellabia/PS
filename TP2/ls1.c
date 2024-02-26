@@ -24,7 +24,7 @@ int main(void) {
     }
 
     while ((dir = readdir(d)) != NULL){
-
+        if (dir->d_name!="." && dir->d_name!=".." )
              printf("%s\n", dir->d_name);
     }
     closedir(d);
