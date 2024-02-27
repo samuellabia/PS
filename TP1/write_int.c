@@ -43,8 +43,8 @@ int main(int argc,char* argv[]){
         //si la position est supérieure à la taille
         lseek(fd,taille,SEEK_SET); //on déplace la tete à la fin du fichier 
         while(pos>taille){ //on remplit le fichier avec des zéros 
-        write(fd,&zero,sizeof(int64_t));
-        taille+=sizeof(int64_t); //jusqu'à atteindre la dite position
+            write(fd,&zero,sizeof(int64_t));
+            taille+=sizeof(int64_t); //jusqu'à atteindre la dite position
         }
 
     }

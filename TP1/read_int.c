@@ -19,9 +19,9 @@ int main(int argc,char* argv[]){
     int fd; //le fichier à lire
 
     if (argc!=3){ //la commande se
-        raler("Nombre d'arguments incorrect");
+        printf("Nombre d'arguments incorrect");
     }
-    pos=atoll(argv[2]); //argv2 est de type chaine de caractère, ainsi conversion de argv[2] en entier de type off_t
+    pos=atoll(argv[2]); //argv2 est de type chaine de carareadctère, ainsi conversion de argv[2] en entier de type off_t
     fd=open(argv[1],O_RDONLY); //ouverture en mode lecture
     if (fd==-1){
         raler("open");

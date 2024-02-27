@@ -17,6 +17,10 @@ int  main (int argc,char *argv[])
     int fd1 , fd2,taille; //int pour les primitives systèmes
     ssize_t n ;
     //on ouvre d'abord les fichiers
+
+    if (argc!=4){
+        raler("Nombre d'arguments incorrect");
+    }
     fd1=open(argv[1],O_RDONLY); //ouverture des fichiers en mode lecture
     if(fd1==-1)
     {

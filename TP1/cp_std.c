@@ -4,7 +4,7 @@
 #include <unistd.h>     // for sleep()
 
 int  main (int argc,char *argv[]){
-    time_t=time(NULL);
+    //stime_t=time(NULL);
     if (argc!=3){
 
         fprintf(stderr,"Usage: %s <source_file> <destination_file>\n", argv[0]);

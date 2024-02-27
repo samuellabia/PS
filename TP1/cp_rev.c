@@ -18,6 +18,10 @@ int main(int argc,char* argv[])
     char c; //le caractère que l'on lira 
     //ssize_t n ;
     off_t taille; //valeur que renverra lseek
+    if (argc!=3){
+    return -1;
+    
+    }
     //on ouvre d'abord les fichiers
     fd1=open(argv[1],O_RDONLY); //ouverture des fichiers en mode lecture
     if(fd1==-1)
@@ -35,7 +39,7 @@ int main(int argc,char* argv[])
         raler("Erreur lors de la recherche de la taille du fichier");
     }
     while (taille > 0){
-        taille--;
+        taille--; //
         if(lseek(fd1,taille,SEEK_SET)==-1)
         {
             raler("erreur déplacement de la tete de lecture");

@@ -11,7 +11,7 @@ void raler (const char * msg)
     exit (EXIT_FAILURE);
 }
 
-void afficheFichier(char*cheminDossierCourant){
+void afficheFichiers(char*cheminDossierCourant){
     DIR *d;
     struct dirent *dir;
     struct stat stbuf;
@@ -19,7 +19,7 @@ void afficheFichier(char*cheminDossierCourant){
     if (d==NULL){
         raler("opendir"); //on teste l'erreur d'ouverture
     }
-    char buffer[50]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
+    char cheminFichier[50]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
    
 
     //début de la lecture
@@ -27,25 +27,28 @@ void afficheFichier(char*cheminDossierCourant){
         
          char* nomFichier=dir->d_name; //on va concaténer cette chaine avec le nom
          int taille=sizeof(nomFichier);
-        if ((dir->d_name[0])!='.' && (dir->d_name[1])!='.' ){
-            if (stat(dir->d_name,&stbuf)==-1){
+         snprintf(cheminFichier,taille,"%s/ %s",cheminDossierCourant,nomFichier);
+        if ((nomFichier[0])!='.' && (nomFichier[1])!='.' ){
+           
+            //stat va analyser les noms concaténés.
+            if (stat(cheminFichier,&stbuf)==-1){ //pour pouvooir accéder aux fichiers et répertoires
                 raler("stat");
             }
             if (S_ISREG(stbuf.st_mode)){
-                snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier); //on concatène le nom du fichier avec le chemin en argument
-                printf("/%s\n",buffer);
+                 //on concatène le nom du fichier avec le chemin en argument
+                printf("/%s\n",cheminFichier);
             }
             else{
-                snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
+               // snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
 
                 //je veux concaténer ces chainescheminDossierCourant+=dir->d_name; //le chemin augmente
-                printf("%s\n",cheminDossierCourant);//on affiche le dossier courants
+                printf("%s\n",cheminFichier);//on affiche le dossier courants
                 //on affiche ses fichiers
-                afficheFichier(cheminDossierCourant);
+                afficheFichiers(cheminFichier);
                 //on ajoute le dossier 
                 
 
-                //afficher récursivement les fichiers
+                //afficher récursivement les fichier
 
             } 
 
@@ -64,7 +67,7 @@ int main(int argc,char * argv[]) {
     printf("Nombre d'arguments incorrect");
     return 0; //on sort du programme
     }
-    afficheFichier(argv[1]);
+    afficheFichiers(argv[1]);
 
     
     //if chemin
