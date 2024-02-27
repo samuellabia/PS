@@ -19,26 +19,27 @@ void afficheFichiers(char*cheminDossierCourant){
     if (d==NULL){
         raler("opendir"); //on teste l'erreur d'ouverture
     }
-    char cheminFichier[50]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
+    char cheminFichier[10000]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
    
 
     //début de la lecture
     while ((dir = readdir(d)) != NULL){
         
          char* nomFichier=dir->d_name; //on va concaténer cette chaine avec le nom
-         int taille=sizeof(nomFichier);
-         snprintf(cheminFichier,taille,"%s/ %s",cheminDossierCourant,nomFichier);
+         //int taille=sizeof(nomFichier);
+         snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier);
         if ((nomFichier[0])!='.' && (nomFichier[1])!='.' ){
            
             //stat va analyser les noms concaténés.
             if (stat(cheminFichier,&stbuf)==-1){ //pour pouvooir accéder aux fichiers et répertoires
                 raler("stat");
             }
-            if (S_ISREG(stbuf.st_mode)){
+            else{
+                if (S_ISREG(stbuf.st_mode)){
                  //on concatène le nom du fichier avec le chemin en argument
                 printf("/%s\n",cheminFichier);
-            }
-            else{
+                }
+                else{
                // snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
 
                 //je veux concaténer ces chainescheminDossierCourant+=dir->d_name; //le chemin augmente
@@ -51,6 +52,8 @@ void afficheFichiers(char*cheminDossierCourant){
                 //afficher récursivement les fichier
 
             } 
+            }
+            
 
             } 
     }
