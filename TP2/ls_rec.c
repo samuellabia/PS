@@ -5,7 +5,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
-void raler (const char * msg)
+void raler (const char * msg) 
 {
     perror (msg);
     exit (EXIT_FAILURE);
@@ -14,46 +14,46 @@ void raler (const char * msg)
 void afficheFichiers(char*cheminDossierCourant){
     DIR *d;
     struct dirent *dir;
-    struct stat stbuf;
+    struct stat stbuf; //varaible à utiliser pour appeler les constantes POSIX sur les types des fichiers
     d = opendir(cheminDossierCourant); //on lit le répertoire courant
-    if (d==NULL){
+    if (d==NULL){  
         raler("opendir"); //on teste l'erreur d'ouverture
     }
-    char cheminFichier[10000]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
+    char cheminFichier[256]; //taille du buffer qui va stocker les résultat de mes chaines PS/TP1/ en utilisant snprintf
    
 
     //début de la lecture
     while ((dir = readdir(d)) != NULL){
-        
-         char* nomFichier=dir->d_name; //on va concaténer cette chaine avec le nom
-         //int taille=sizeof(nomFichier);
-         snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier);
-        if ((nomFichier[0])!='.' && (nomFichier[1])!='.' ){
-           
-            //stat va analyser les noms concaténés.
-            if (stat(cheminFichier,&stbuf)==-1){ //pour pouvooir accéder aux fichiers et répertoires
-                raler("stat");
-            }
-            else{
-                if (S_ISREG(stbuf.st_mode)){
-                 //on concatène le nom du fichier avec le chemin en argument
-                printf("/%s\n",cheminFichier);
+        if(dir->d_name!="." && dir->d_name!="..")
+        {
+            char* nomFichier=dir->d_name; //on va concaténer cette chaine avec le nom
+            //int taille=sizeof(nomFichier);
+            snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier);
+
+                //stat va analyser les noms concaténés.
+                if (stat(cheminFichier,&stbuf)==-1){ //pour pouvooir accéder aux fichiers et répertoires
+                    raler("stat");
                 }
                 else{
-               // snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
+                    if (S_ISREG(stbuf.st_mode)){
+                    //on concatène le nom du fichier avec le chemin en argument
+                    printf("/%s\n",cheminFichier);
+                    }
+                    else{
+                // snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
 
-                //je veux concaténer ces chainescheminDossierCourant+=dir->d_name; //le chemin augmente
-                printf("%s\n",cheminFichier);//on affiche le dossier courants
-                //on affiche ses fichiers
-                afficheFichiers(cheminFichier);
-                //on ajoute le dossier 
+                    //je veux concaténer ces chainescheminDossierCourant+=dir->d_name; //le chemin augmente
+                    printf("%s\n",cheminFichier);//on affiche le dossier courants
+                    //on affiche ses fichiers
+                    afficheFichiers(cheminFichier);
+                    //on ajoute le dossier 
+                    
+
+                    //afficher récursivement les fichier
+
+                } 
+                }
                 
-
-                //afficher récursivement les fichier
-
-            } 
-            }
-            
 
             } 
     }
@@ -73,7 +73,6 @@ int main(int argc,char * argv[]) {
     afficheFichiers(argv[1]);
 
     
-    //if chemin
     
     
 }
