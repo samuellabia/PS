@@ -10,7 +10,7 @@ int main(int argc, char* argv[]){
     //en premier on vérifie si le nb d'argument est correct
     if (argc!=3){
         printf("Nombre d'arguments incorrect, différent de 3");
-        exit();
+        exit(1);
 
     }
 
