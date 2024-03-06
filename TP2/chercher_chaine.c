@@ -84,6 +84,7 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
         }
 
     }
+    closedir(rep);
 
 }
 
