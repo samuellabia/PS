@@ -41,12 +41,7 @@ void cherche_chaine(char* cheminDossierCourant){
             //on ouvre le fichier en mode lecture
             //on doir lire des paquets de la taille du texte sinon on aura à incrémenter à chaque fois pour un caractère, ce qui prend beaucoup de temps
             taille_texte=strlen(texte); //on stocke la taille du texte et on crée un tableau pour le buffer
-            char buffer[taille_texte]="";
-            taille_fichier=lseek(fichier_regulier,0,SEEK_END);
-            if (taille_fichier=-1){
-                raler("lseek:calcul de la taille du fichier");
-            } //on obtient la taille du fichier
-
+            char buffer[taille_texte];
             //si la lecture se passe mal
             if (read(fichier_regulier,buffer,taille_fichier)==-1){
                 raler("read");
