@@ -32,11 +32,11 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
     char cheminFichier[256]; //chemin du fichier à afficher récursivement avec le nom du fichier et le cheminDossierCourant
 
 
-    repertoire=readdir(rep);
-    while(repertoire!=NULL){ 
-        if(strcmp(repertoire->d_name,".")!=0 && strcmp(repertoire->d_name,"..")!=0) //on ignore les dossiers . et ..
+    while((repertoire=readdir(rep))!=NULL){
+        char* nomFichier=repertoire->d_name; //on stocke le nom dans nomfichier
+        if(strcmp(nomFichier,".")!=0 || strcmp(nomFichier,"..")!=0) //on ignore les dossiers . et ..
         {
-            char* nomFichier=repertoire->d_name;
+            
             //on concaténne pour obtenir le chemin complet du fichier
             snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier); //ici nomFichier ets le nom d'un fichier régulier ou d'un répertoire
             //on appelle stat pour savoir s'il s'agit d'un fichier ou d'un répertoire
@@ -61,7 +61,7 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
                 }
                 //boucle de lecture et de comparaison
                 //int index=0; //position des caractères lus dans le fichier
-                while(n>0){ //tant qu'on a pas fini la lecture du fichier
+                while(read(fichier_regulier,&buffer,sizeof(buffer))>0){ //tant qu'on a pas fini la lecture du fichier
                     if (strstr(buffer,texte)!=NULL){ //on vérifie si le texte est une sous chaine de buffer
                         printf("%s\n",cheminFichier);
                         //close(fichier_regulier);
