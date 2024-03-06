@@ -16,6 +16,7 @@ void raler (const char * msg)
 
 void cherche_chaine(char* cheminDossierCourant){
     //le texte à trouver ou pas s'il n'existe pas 
+    ssize_t n ; //pour appeler  la fonction read 
     char* texte= argv[1]; // qui est le premier argument après le nom du programme
 
     //le dossier dans lequel effectuer une recherche récursive
@@ -23,8 +24,6 @@ void cherche_chaine(char* cheminDossierCourant){
     struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
 
     int fichier_regulier; //ourvrir le fichier à lire
-    off_t taille_fichier; //valeur que renverra lseek pour lire le fichier jusqu'à sa fin
-
     struct stat infos; //les informations du fichier à lire, régulier ou non
     //quand on arrive à lire correctement le répertoire et garder les informations dans la structure repertoire
     while((repertoire=readdir(rep))!=NULL){
@@ -43,27 +42,26 @@ void cherche_chaine(char* cheminDossierCourant){
             taille_texte=strlen(texte); //on stocke la taille du texte et on crée un tableau pour le buffer
             char buffer[taille_texte];
             //si la lecture se passe mal
-            if (read(fichier_regulier,buffer,taille_fichier)==-1){
+            n=read(fichier_regulier,buffer,taille_texte)==-1
+            if (n==-1){
                 raler("read");
             }
 
-            //on positionne la tete de lecture
-            if (lseek(fichier_regulier,taille,SEEK_SET)==-1){
-                raler("lseek:positionnement de la tete de lecture du fichier");
-            }
-
             //boucle de lecture et de comparaison
-            while(taille_fichier>0){
-                taille_fichier-=taille_texte; //on lira des paquet de taille
-            
-            }
+            while(n>0){
+                //si les deux chaines ne sont pas égales
+                if (strcmp(buffer,texte)!=0){
 
+                }
+                else{
+                    printf("%s",repertoire->d_name); //on ne l'affiche que s'il contient la chaine
+                }
+
+            }
 
         //on lit le fichier
 
-        }
-        //lire le fichier et chercher s'il contient la chaine
-        printf("%s",repertoire->d_name); //on ne l'affiche que s'il contient la chaine 
+        } 
         else{ 
             //cas dossier
             cherche_chaine(repertoire->d_name); //on appelle récursivement la méthode
