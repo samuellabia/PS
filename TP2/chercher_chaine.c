@@ -16,31 +16,35 @@ void raler (const char * msg)
 }
 
 
-
-
 void cherche_chaine(char* texte,char* cheminDossierCourant){
     //le texte à trouver ou pas s'il n'existe pas 
-    ssize_t n ; //pour appeler  la fonction read 
+    //ssize_t n ; //pour appeler  la fonction read 
     //le dossier dans lequel effectuer une recherche récursive
     DIR *rep; //pour ouvrir le répertoire et lire ses entrées
     struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
     struct stat infos; //les informations du fichier à lire, régulier ou non
-
     rep=opendir(cheminDossierCourant);
+    if (rep==NULL){
+        raler("opendir");
+    }
 
     int fichier_regulier; //ourvrir le fichier à lire
+
+
     char cheminFichier[256]; //chemin du fichier à afficher récursivement avec le nom du fichier et le cheminDossierCourant
 
 
     while((repertoire=readdir(rep))!=NULL){
         char* nomFichier=repertoire->d_name; //on stocke le nom dans nomfichier
-        if(strcmp(nomFichier,".")!=0 || strcmp(nomFichier,"..")!=0) //on ignore les dossiers . et ..
+        if(strcmp(nomFichier,".")!=0 && strcmp(nomFichier,"..")!=0) //on ignore les dossiers . et ..
         {
+            
+            
             
             //on concaténne pour obtenir le chemin complet du fichier
             snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier); //ici nomFichier ets le nom d'un fichier régulier ou d'un répertoire
             //on appelle stat pour savoir s'il s'agit d'un fichier ou d'un répertoire
-            if((stat(cheminFichier,&infos))==-1){
+            if((lstat(cheminFichier,&infos))==-1){
                 raler("stat"); 
             }
 
@@ -54,28 +58,22 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
 
                 char buffer[4096]; //on essaiera de lire caractère par caractère car par blocs il se peut que l'on ait bien le mot sans le lire car il ne sera pas à une position mutiple de taille_texte
 
-                //si la lecture se passe mal
-                n=read(fichier_regulier,&buffer,sizeof(buffer)); //le  tableau lui-meme contient l'adresse du 1 er élément or ici buffer a une taille de 1 donc cela ne change rien
-                if (n==-1){
-                    raler("read");
-                }
+    
                 //boucle de lecture et de comparaison
                 //int index=0; //position des caractères lus dans le fichier
-                while(read(fichier_regulier,&buffer,sizeof(buffer))>0){ //tant qu'on a pas fini la lecture du fichier
+                while((read(fichier_regulier,&buffer,sizeof(buffer)-1))>0){ //tant qu'on a pas fini la lecture du fichier
+                    buffer[sizeof(buffer) - 1] = '\0'; // on ajoute le caractère de fin de chaine
                     if (strstr(buffer,texte)!=NULL){ //on vérifie si le texte est une sous chaine de buffer
                         printf("%s\n",cheminFichier);
-                        //close(fichier_regulier);
-                        break;
+                        //break;
                     }
                 }
                 close(fichier_regulier); //on ferme le fichier
             } 
-            else{
+            else if (S_ISDIR(infos.st_mode)){
                 //on modifie le nom du dossier courant pour contenir le chemin du dossier du début
 
                 cherche_chaine(texte,cheminFichier); //on appelle récursivement la méthode
-
-
             }
 
         }
