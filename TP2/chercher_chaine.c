@@ -24,7 +24,8 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
     DIR *rep; //pour ouvrir le répertoire et lire ses entrées
     struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
     struct stat infos; //les informations du fichier à lire, régulier ou non
-    rep=opendir("cheminDossierCourant");
+
+    rep=opendir(cheminDossierCourant);
 
     int fichier_regulier; //ourvrir le fichier à lire
     
@@ -100,6 +101,7 @@ int main(int argc, char* argv[]){
 
     //UNE fois que la commande est bien écrite,
     
-
+return 0;
+;
 
 }
