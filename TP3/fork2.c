@@ -13,8 +13,9 @@ void raler (const char * msg)
 }
 
 int fork2(int n){
-    pid_t tabprocess[n];
-    pid_t pid;
+//pid_t tabprocess[n];
+    pid_t pid,p;
+
     int raison;
     //cr&er n processus de processu numérotés de i à n61;
     //int tabprocess[n];
@@ -24,15 +25,15 @@ int fork2(int n){
             raler("fork");
         }
         else if (pid==0){
-            tabprocess[i]=pid;
-            printf("Je suis le fils numéro:%d\n",i);
+            //tabprocess[i]=getpid();
+            //printf("Fils %d:,pid: %d\n",i,tabprocess[i]);
             exit(i);
 
         }
     }
     //print("i");
     for (int i=0;i<n;i++){
-        if (wait(&raison)==-1){ //le code de retour dans  rauson chit'e retiurne une valeur
+        if ((p=wait(&raison))==-1){ //le code de retour dans  rauson chit'e retiurne une valeur
             raler("wait");
 
         }
@@ -47,7 +48,7 @@ int fork2(int n){
             else{
                 printf ( "autre raison\n" ) ;
             }
-            printf("Le pid de mon fils est %d\n",tabprocess[i]);//chaque valeur du tableau correpond au pid
+            printf("Le pid de mon fils est %d\n",p);//chaque valeur du tableau correpond au pid
             printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
 
 
