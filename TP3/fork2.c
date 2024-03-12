@@ -19,18 +19,48 @@ int fork2(int n){
     //cr&er n processus de processu numérotés de i à n61;
     //int tabprocess[n];
     for (int i=0;i<n;i++){
-        if ((pid=fork())==-1){
+        pid=fork();
+        if (pid==-1){
             raler("fork");
         }
         else if (pid==0){
             tabprocess[i]=pid;
+            printf("Je suis le fils numéro:%d\n",i);
+            exit(i);
 
         }
     }
     //print("i");
     for (int i=0;i<n;i++){
+        if (wait(&raison)==-1){ //le code de retour dans  rauson chit'e retiurne une valeur
+            raler("wait");
 
+        }
+        else{
+            if ( WIFEXITED (raison )){
+                printf ( "exit(%d)\n " , WEXITSTATUS ( raison )) ;
+
+            }
+            else if ( WIFSIGNALED ( raison )){
+                printf ( "signal % d\n " , WTERMSIG ( raison ));
+            }
+            else{
+                printf ( "autre raison\n" ) ;
+            }
+            printf("Le pid de mon fils est %d\n",tabprocess[i]);//chaque valeur du tableau correpond au pid
+            printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
+
+
+        }
     }
+    return 0;
+}
+
+int main(){
+    int n=6;
+    fork2(n);
+    return 0;
+}
 
     /*switch(pid){
             case -1:
@@ -45,6 +75,3 @@ int fork2(int n){
         }
 
     }*/
-
-
-}
