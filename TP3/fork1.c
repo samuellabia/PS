@@ -4,6 +4,7 @@
 #include <unistd.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/wait.h>
 
 void raler (const char * msg) 
 {
@@ -13,16 +14,43 @@ void raler (const char * msg)
 
 
 int main(){
-    int pid_f;
-    int pid_p;
+    pid_t pid;
     int raison;
 
 
 
-    switch(v=forkk()){
+    switch(pid=fork()){
         case -1:
+        raler("fork");
+
+        case 0: //cas du
+        
+        printf("Je suis le fils, mon pid est %d.\n.Celui de mon parent est %d\n" ,getpid(),getppid());
+        exit(getpid()%10);
+
+
+        //afficihe le numéro du père et le sien
+        //se termine en returnant le dernier numéro de son pid
+
+        default: //cas du père 
+
+        printf("Je suis le père et mon pid est %d.\n Celui de mon fils est %d\n",getpid(),pid);
+        if (wait(&raison)==-1){
+            raler("wait");
+
+        }
+        else{
+            
+            printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
+        }
+        //le père affiche son numéro de PID ainsi que celui de son fils, attend la terminaison du fils puis affiche le code de retour du fils.
+
+
+
+
+
 
     }
-
+    return 0;
 
 }
