@@ -48,9 +48,9 @@ int main(int argc, char* argv[]){
         if (carFils==-1){
                 raler("read");
             }
-        if (close(fd)==-1){
+        /*if (close(fd)==-1){
             raler("close Fils");
-        }
+        }*/
 
         default:  
         while((carPere=(read(fd,tampon,sizeof(tampon))))>0){
@@ -65,7 +65,6 @@ int main(int argc, char* argv[]){
         if (carPere==-1){
                 raler("read");
         }
-
         
         if (wait(&raison)==-1){
             raler("wait");
