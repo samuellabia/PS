@@ -15,44 +15,61 @@ void raler (const char * msg)
 }
 
 int main(){
-    //int raison;
+    int raison;
+    char msg[]="Je suis le père et je transmets ce message à mon fils";
+    char recu[4096];
     int pid;
-    char* msg="Je suis le père et je transmets ce message à mon fils";
+    
     int tube[2];
     if((pipe(tube))==-1){
         raler("pipe");
-    }; 
+    }
     pid=fork();
     switch (pid){
         case -1:{
             raler("fork");
         }
         case 0:{
-            dup2(tube[0],0);
-
             close(tube[1]);
-            read(tube[0],msg,sizeof(msg)); //le fils lit le message
-            close(tube[0]);
+            read(tube[0],recu,sizeof(recu));
+            if (close(tube[0])==-1){
+                raler("close fils");
+            }
+            printf("%s\n",recu);
+            exit(0);
+        
 
         }
 
         default:{
-           
-            //processus lecteur
-            dup2(tube[1],1);
-            close(tube[0]); //on ferme l'ouverture en écriture"
+            
+            close(tube[0]);
+            write(tube[1],msg,sizeof(msg));
+            
+             //ferme l'extrémité en lecture
              //va écrirre dans l'entrée standard
-            if ((write(tube[1],msg,sizeof(msg)))==-1){
-                raler("write");
+            /*if ((write(tube[1],msg,sizeof(msg))){
+                //raler("write");
 
+            */
+            if ((close(tube[1]))==-1){
+                raler("close pere");
             }
 
-            if ((close(tube[1]))==-1){
-                raler("close");
-            };
-    
+            if(wait(&raison)==-1){
+                raler("wait");
+            }
+            else{
+            if ( WIFEXITED ( raison )){
+                printf ( "exit(%d)\n " , WEXITSTATUS ( raison )) ;
 
+            }
+            else if ( WIFSIGNALED ( raison ))
+                printf ( "signal % d\n " , WTERMSIG ( raison )) ;
+            else
+                printf ( "autre raison\n" ) ;
 
+        }
 
 
 
