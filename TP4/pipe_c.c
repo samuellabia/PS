@@ -33,17 +33,24 @@ int main(){
         case -1:
             raler("fork");
         case 0:
+        pid2=fork();
         close(tube[0]); //ferme l'extrémité en lecture puisque ce processus va  écrire 
         write(tube[1],msg1,sizeof(msg1)); 
         close(tube[1]); //on ferme le descripteur qu'on vient d'utiliser
 
-        //exit(0);
+        exit(0);
 
+        default:
+
+
+
+        /*default:
+        sleep(1);*/
     
 
     }
 
-    pid2=fork();
+   
     
     switch (pid2){
     case -1:
@@ -54,15 +61,17 @@ int main(){
         read(tube[0],recu, sizeof(recu)); //revoir fonctions read et writes
         printf("%s\n",recu); // il affiche le message
         close(tube[0]);
-        //exit(0);
+        exit(216);
 
     
     default:
-        if(wait(&statut1)==-1 ){
+        //close(tube[0]);
+        //close(tube[1]);
+        if(waitpid(pid1,&statut1,0)==-1 ){
             raler("wait fils 1");
         }
 
-        if (wait(&statut2)==-1){
+        if (waitpid(pid1,&statut2,0)==-1){
             raler("wait fils2");
 
         }
