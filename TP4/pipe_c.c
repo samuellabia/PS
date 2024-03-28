@@ -28,7 +28,6 @@ int main(){
     }
 
     pid1=fork();  //2 forks on crée deux processus fils
-    pid2=fork();
 
     switch (pid1){
         case -1:
@@ -43,8 +42,7 @@ int main(){
     
 
     }
-
-
+    pid2=fork();
     
     switch (pid2){
     case -1:
