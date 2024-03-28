@@ -37,11 +37,12 @@ int main(){
         write(tube[1],msg1,sizeof(msg1)); 
         close(tube[1]); //on ferme le descripteur qu'on vient d'utiliser
 
-        exit(0);
+        //exit(0);
 
     
 
     }
+
     pid2=fork();
     
     switch (pid2){
@@ -53,11 +54,10 @@ int main(){
         read(tube[0],recu, sizeof(recu)); //revoir fonctions read et writes
         printf("%s\n",recu); // il affiche le message
         close(tube[0]);
-        exit(0);
+        //exit(0);
 
     
     default:
-        break;
         if(wait(&statut1)==-1 ){
             raler("wait fils 1");
         }
