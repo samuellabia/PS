@@ -27,22 +27,18 @@ int main(){
         raler("pipe");
     }
 
-    pid1=fork();
+    pid1=fork();  //2 forks on crée deux processus fils
     pid2=fork();
 
     switch (pid1){
         case -1:
             raler("fork");
         case 0:
-        close(tube[0]);
-        write(tube[1],msg1,sizeof(msg1));
-        close(tube[1]);
+        close(tube[0]); //ferme l'extrémité en lecture puisque ce processus va  écrire 
+        write(tube[1],msg1,sizeof(msg1)); 
+        close(tube[1]); //on ferme le descripteur qu'on vient d'utiliser
 
         exit(0);
-
-
-        default:
-
 
     
 
@@ -56,8 +52,8 @@ int main(){
 
     case 0:
         close(tube[1]);
-        read(tube[0],recu, sizeof(recu));
-        printf("%s\n",recu);
+        read(tube[0],recu, sizeof(recu)); //revoir fonctions read et writes
+        printf("%s\n",recu); // il affiche le message
         close(tube[0]);
         exit(0);
 
@@ -80,7 +76,6 @@ int main(){
             }
             if ( WIFEXITED ( statut2 )){
                 printf ( "exit(%d)\n " , WEXITSTATUS (statut2)) ;
-
             }
 
             else if ( WIFSIGNALED ( statut2 ))
@@ -97,6 +92,7 @@ int main(){
 
         }
         printf("Le code de retour de mes fils sont:%d  %d\n",statut1,statut2);
+        
 
     }
     return 0;
