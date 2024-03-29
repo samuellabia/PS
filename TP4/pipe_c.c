@@ -16,8 +16,8 @@ void raler (const char * msg)
 int main(){
     char msg1[]="Je suis le fils 1 et je transmets ce message à mon frère";
     char recu[4096];
-    int pid1;
-    int pid2;
+    int fils1;
+    int fils2;
 
     int statut1;
     int statut2;
@@ -27,32 +27,28 @@ int main(){
         raler("pipe");
     }
 
-    pid1=fork();  //2 forks on crée deux processus fils
+    fils1=fork();
+      //2 forks on crée deux processus fils
 
-    switch (pid1){
+    switch (fils1){
         case -1:
             raler("fork");
         case 0:
-        pid2=fork();
+       
         close(tube[0]); //ferme l'extrémité en lecture puisque ce processus va  écrire 
         write(tube[1],msg1,sizeof(msg1)); 
         close(tube[1]); //on ferme le descripteur qu'on vient d'utiliser
 
         exit(0);
-
-        default:
-
-
-
-        /*default:
-        sleep(1);*/
+        
     
 
     }
 
-   
+    fils2=fork();
     
-    switch (pid2){
+    
+    switch (fils2){
     case -1:
         raler("fork");
 
@@ -61,24 +57,24 @@ int main(){
         read(tube[0],recu, sizeof(recu)); //revoir fonctions read et writes
         printf("%s\n",recu); // il affiche le message
         close(tube[0]);
-        exit(216);
+        exit(0);
 
     
     default:
-        //close(tube[0]);
-        //close(tube[1]);
-        if(waitpid(pid1,&statut1,0)==-1 ){
+        close(tube[0]);
+        close(tube[1]);
+        if(waitpid(fils1,&statut1,0)==-1 ){
             raler("wait fils 1");
         }
 
-        if (waitpid(pid1,&statut2,0)==-1){
+        if (waitpid(fils2,&statut2,0)==-1){
             raler("wait fils2");
 
         }
 
         else{
             if ( WIFEXITED ( statut1 )){
-                printf ( "exit(%d)\n " , WEXITSTATUS ( statut2 )) ;
+                printf ( "exit(%d)\n " , WEXITSTATUS ( statut1 )) ;
 
             }
             if ( WIFEXITED ( statut2 )){
