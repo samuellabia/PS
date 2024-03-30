@@ -36,5 +36,20 @@ QUESTION3
 
 Elles utillisent une taille de 4096 octets.
 
+
+
 QUESTION4
+
+1. D'abord il faut connaitre la taille du fcihier et pour ça faire un lssek(fd,0, SEEK_END) , une fois que l'on connaite sa taille on déplace la tete de lecture avec lseek(fd,taille-1,SEEK_SET)
+2. On effectue une boucle sur i=taille-1 dans laquelle on fera lssek(fd,i,SEEK_SET) en décrémentant i à chaque fois.
+3. Les différentes possibilités pour connaite la taille d'un fichier.
+
+
+QUESTION5
+
+1. Lorsque l'on veut lire à une position négative, une erreur s'affiche : "invalid argument"
+2. Au délà de la fin du fichier , on obtient des 0.
+3. Pour afficher une erreur ? 
+4. 
+
 
