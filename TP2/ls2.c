@@ -24,7 +24,7 @@ char *perm(mode_t mode) {
     perms[6] = mode & S_IROTH ? 'r' : '-';
     perms[7] = mode & S_IWOTH ? 'w' : '-';
     perms[8] = mode & S_IXOTH ? 'x' : '-';
-    perms[9] = '\0';
+    perms[9] = '\0'; 
     return perms;
 }
 
@@ -40,7 +40,7 @@ int main(void) {
     }
 
     while ((dir = readdir(d)) != NULL){
-        if ((dir->d_name[0])!='.' && (dir->d_name[1])!='.' ){
+        if ((dir->d_name[0])!='.'){
             if (stat(dir->d_name,&stbuf)==-1){
                 raler("stat");
             }
