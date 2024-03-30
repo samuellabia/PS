@@ -18,16 +18,17 @@ int main(int argc, char* argv[]){
     }
     else{
 
-        //récupére le nom du fichier
+        //récupère le nom du fichier
         const char *fichier_nom=argv[1];
         struct stat stbuf;
         if (stat(fichier_nom, &stbuf)==-1){
             raler("stat");
         }
-
-
+        //proprio
         printf("UID: %d\n" ,stbuf.st_uid);
+        //groupe
         printf("GID: %d\n",stbuf.st_gid);
+        //taille
         printf("File size : %ld octets\n " ,stbuf.st_size);
         //type 
 
