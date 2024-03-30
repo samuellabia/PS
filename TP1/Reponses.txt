@@ -1,0 +1,40 @@
+QUESTION1
+
+1. Les informations sur les flags sont contenues dans le fichier man 2 open.
+
+2. Egalement dans man 2 open.
+
+3. Si le deuxième fichier n'existe pas et que le programme omet de le créer, une erreur s'affiche : "no such file or directory"
+
+4. Quand le deuxième fichier est créé mais que l'on omet de spécifier les permissions, le programme n'affiche pas d'erreurs à l'exécution. Mais une fois que l'on veut vérifier le contenu du fichier, une erreur  permission non accordée s'affiche
+
+
+QUESTION2
+
+1. les informations sur les valeurs possibles du deuxième argument de fopen sont dans le fichier man 3 fopen.
+
+2. Si le deuxième fichier n'existe pas il n' y a pas d'erreurs et tout s'exécue parfaitement.
+
+3.La constante EOF End Of File est un indicateur de fin de fichier ou encore d'erreur de la fonction getchar() ou fgetc().Elle ne correpond pas à un caractère de fin de fichier.
+
+
+QUESTION3
+
+| Temps `cp_std` (ms) |
+    |0m0,163s|
+
+    |Taille du buffer (octets) | Temps `cp_sys` (ms) |
+    |:----------------:|:--------------:|
+    |  1               |  0m23,395s          |
+    |  8             | 0m2,981s      |
+    |  16             |  0m1,544s         |
+    |  256             | 0m0,115s      |
+    |  512             | 0m0,067s     |
+    |  1024             | 0m0,061s  |
+    |  2048        | 0m0,032s|
+    |  4096        | 0m0,025s|
+
+Elles utillisent une taille de 4096 octets.
+
+QUESTION4
+

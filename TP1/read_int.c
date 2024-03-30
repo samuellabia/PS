@@ -18,20 +18,19 @@ int main(int argc,char* argv[]){
     off_t pos; //la position de l'entier à lire qui sera donnée en argument
     int fd; //le fichier à lire
 
-    if (argc!=3){ //la commande se
+    if (argc!=3){ //vérifier le nombre d'arguments
         printf("Nombre d'arguments incorrect");
     }
-    pos=atoll(argv[2]); //argv2 est de type chaine de carareadctère, ainsi conversion de argv[2] en entier de type off_t
+    pos=atoll(argv[2]); //argv2 est de type chaine de caractère, ainsi conversion de argv[2] en entier de type off_t
     fd=open(argv[1],O_RDONLY); //ouverture en mode lecture
     if (fd==-1){
         raler("open");
     }
+    
     //déplacer la tete du fichier pour se trouver à la position de l'entier.
-    /*---? entier d'un chiffre ou de plusieurs?---*/
-    if((lseek(fd,pos,SEEK_SET))==-1){ 
-        raler("Erreur lors du déplacement de la tete de lecture");
+    if((lseek(fd,pos,SEEK_SET))==-1){
+        raler("lseek déplacement tete");
     }
-
     if((read(fd,&chiffre,sizeof(int64_t)))==-1){
         raler("read");
 
@@ -44,5 +43,3 @@ int main(int argc,char* argv[]){
         raler("close");
     }
 }
-
-
