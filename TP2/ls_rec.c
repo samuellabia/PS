@@ -39,20 +39,8 @@ void afficheFichiers(char*cheminDossierCourant){
                 }
                 
                 else{
-                    /*if (S_ISREG(stbuf.st_mode)){
-                    //on concatène le nom du fichier avec le chemin en argument
-                    
-                    }
-                    else{
-                // snprintf(buffer,taille,"%s/ %s",cheminDossierCourant,nomFichier);
-
-                    //je veux concaténer ces chainescheminDossierCourant+=dir->d_name; //le chemin augmente
-                    printf("%s\n",cheminFichier);//on affiche le dossier courants
-                    //on affiche ses fichiers*/
                     if (S_ISDIR(stbuf.st_mode)){
                         afficheFichiers(cheminFichier);
-                    //on ajoute le dossier 
-
                     }
                     
                     
