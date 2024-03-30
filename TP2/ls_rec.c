@@ -5,6 +5,7 @@
 #include <sys/types.h>
 #include <sys/stat.h>
 #include <unistd.h>
+#include <errno.h>
 void raler (const char * msg) 
 {
     perror (msg);
@@ -23,7 +24,7 @@ void afficheFichiers(char*cheminDossierCourant){
    
 
     //début de la lecture
-    while ((dir = readdir(d)) != NULL){
+    while (errno=0,(dir = readdir(d)) != NULL){
         if(strcmp(dir->d_name,".")!=0 && strcmp(dir->d_name,"..")!=0)
         {
             char* nomFichier=dir->d_name; //nom de l'entrée dans le répertoire
@@ -50,8 +51,11 @@ void afficheFichiers(char*cheminDossierCourant){
                 }
                 
 
-            } 
-             closedir(d);
+            }
+            if ( errno != 0)
+                raler (" readdir ") ;
+            if ((closedir(d))==-1)
+                raler("closedir");
     }
     
    
