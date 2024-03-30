@@ -29,11 +29,11 @@ int main(int argc, char* argv[]){
         //groupe
         printf("GID: %d\n",stbuf.st_gid);
         //taille
-        printf("File size : %ld octets\n " ,stbuf.st_size);
+        printf("File size : %ld octets\n" ,stbuf.st_size);
         //type 
 
         if ((S_ISDIR (stbuf.st_mode))){
-            printf( "Type : Répertoire\n" );
+            printf("Type : Répertoire\n");
         }
         if (S_ISREG (stbuf.st_mode)){
             printf("Type : Régulier\n");
