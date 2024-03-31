@@ -27,13 +27,13 @@ int fork2(int n){
         else if (pid==0){
             //tabprocess[i]=getpid();
             //printf("Fils %d:,pid: %d\n",i,tabprocess[i]);
-            exit(i);
+            exit(i); //code de retour qui correpond à l'ordre de lancement
 
         }
     }
-    //print("i");
+
     for (int i=0;i<n;i++){
-        if ((p=wait(&raison))==-1){ //le code de retour dans  rauson chit'e retiurne une valeur
+        if ((p=wait(&raison))==-1){
             raler("wait");
 
         }
@@ -48,7 +48,7 @@ int fork2(int n){
             else{
                 printf ( "autre raison\n" ) ;
             }
-            printf("Le pid de mon fils est %d\n",p);//chaque valeur du tableau correpond au pid
+            printf("Le pid de mon fils est %d\n",p);
             printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
 
 
@@ -57,8 +57,12 @@ int fork2(int n){
     return 0;
 }
 
-int main(){
-    int n=6;
+int main(int argc, char* argv[]){
+    if(argc!=2){
+        printf("Nombre d'arguments incorrect");
+        exit(1);
+    }
+    int n=atoi(argv[1]); //on transforme le second argument en int
     fork2(n);
     return 0;
 }
