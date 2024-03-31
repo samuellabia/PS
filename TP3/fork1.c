@@ -15,27 +15,27 @@ void raler (const char * msg)
 
 int main(){
     pid_t pid;
+    pid_t fils;
     int raison;
 
 
 
     switch(pid=fork()){
         case -1:
-        raler("fork");
+            raler("fork");
+            break;
 
-        case 0: //cas du
+        case 0: //cas du fils
         
         printf("Je suis le fils, mon pid est %d.\n.Celui de mon parent est %d\n" ,getpid(),getppid());
-        exit(getpid()%10);
+        exit(getpid()%10); //code de retour égal au dernier chiffre de son pid
+        break;
 
 
-        //afficihe le numéro du père et le sien
-        //se termine en returnant le dernier numéro de son pid
+        default:
 
-        default: //cas du père 
-
-        printf("Je suis le père et mon pid est %d.\n Celui de mon fils est %d\n",getpid(),pid);
-        if (wait(&raison)==-1){
+        
+        if ((fils=wait(&raison))==-1){
             raler("wait");
         }
         else{
@@ -49,16 +49,12 @@ int main(){
                 printf ( "autre raison\n" ) ;
 
             }
-            
+            printf("Je suis le père et mon pid est %d.\n Celui de mon fils est %d\n",getpid(),fils); //wait renvoie le pid du fils attendu
             printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
         }
-        //le père affiche son numéro de PID ainsi que celui de son fils, attend la terminaison du fils puis affiche le code de retour du fils.
-
-
 
 
 return 0;
 
-
-    }
+}
     
