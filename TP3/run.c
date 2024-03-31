@@ -5,6 +5,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/wait.h>
+#include <string.h>
 
 
 void raler (const char * msg) 
@@ -14,32 +15,25 @@ void raler (const char * msg)
 }
 
 
-int main(int arg,char* argv[]){
-    /*if (arg!=3){ 
-        //on a ./run wc -l run.C
-        print("Nombre d'arguments incorrect, il en faut 3")
-    }*/
-
-    pid_t pid,p; //wait renvoie le pid de celui qui se termine
+int main(int argc,char* argv[]){
+    argc=sizeof(*argv)/strlen(*argv);
+    printf("argc : %d\n",argc);
+    pid_t pid,p; 
     int raison;
-    //char* prog=argv[1]; //programme à exécuter     
-    //char* commande="";
-    /*int i=0;
-    while(argv!=NULL){
-        i++;
-        commande[i]=argv[]
 
-    }*/
 
     switch (pid= fork()){
         case -1:
             raler("fork");
+            break;
         case 0:
             int retExec;
             retExec=execvp(argv[1],argv+1); //on exécute la commande argv+1 pour prendre l'argument numéro 2 qui est la commande à exécuter 
         if (retExec==-1){
             exit(2); //si commande non valide, on retourne 2
-         }
+        }
+
+        break;
 
     
 
