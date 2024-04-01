@@ -50,7 +50,7 @@ int main(int argc,char* argv[]){
                 raler("fork n 2");
                 break;
             case 0:
-                //on rouvre le fichier en mode lecture
+            //on réouvre le fichier en mode lecture?
                 fd=open(argv[1],O_RDONLY);
 
 
