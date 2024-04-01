@@ -21,7 +21,7 @@ int main(int argc,char* argv[]){
         printf("Nombre d'arguments différents de 2\n");
         return 1;
     }
-    int fd,pid1,pid2; //descripteur du fichier toto à ouvrir et pid des processs à créer.
+    int fd,fd_dev,pid1,pid2; //descripteur du fichier toto à ouvrir et pid des processs à créer.
 
     fd=open(argv[1],O_WRONLY|O_CREAT|O_TRUNC,0666);//ouverture du fichier toto en mode écriture
     if (fd==-1){
@@ -61,8 +61,11 @@ int main(int argc,char* argv[]){
                 execlp("grep","grep","^$1",NULL); //on exécute la commande.
 
 
-                //on redirige toto vers dev/null donc normalement
-                dup2(/dev/null,fd);
+                /*ON redirige toto vers dev/null donc normalement*/
+                //ouvrir devnull en mode écriture
+                fd_dev=open("/dev/null",O_WRONLY);
+                
+                dup2(fd_dev,fd);
                 if (close(fd)==-1){ //tester les erreurs
                     raler("close fd grep");
                 }
@@ -70,7 +73,7 @@ int main(int argc,char* argv[]){
             default:
                 wait(NULL); //on attend le fils1 et le fils2 
                 wait(NULL);
-                char echo[]="$1 est connecté";
+                char echo[]="$1 est connecté\n";
                 write(1,&echo,strlen(echo));
 
 
