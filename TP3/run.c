@@ -16,8 +16,10 @@ void raler (const char * msg)
 
 
 int main(int argc,char* argv[]){
-    argc=sizeof(*argv)/strlen(*argv);
-    printf("argc : %d\n",argc);
+    if (argc < 2) {
+        printf("Usage: %s command [args]\n", argv[0]);
+        exit(EXIT_FAILURE);
+}
     pid_t pid,p; 
     int raison;
 
@@ -28,6 +30,9 @@ int main(int argc,char* argv[]){
             break;
         case 0:
             int retExec;
+            //         argv[0]  argv[1]      argv[]
+            //argv[]= {"./run" "nomcommande" "arguments"};
+            //./run wc -l run.c
             retExec=execvp(argv[1],argv+1); //on exécute la commande argv+1 pour prendre l'argument numéro 2 qui est la commande à exécuter 
         if (retExec==-1){
             exit(2); //si commande non valide, on retourne 2
