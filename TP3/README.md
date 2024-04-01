@@ -85,7 +85,7 @@ Mon fils s'est terminé avec le code : 0
 2. créé un processus fils;
 3. puis les deux processus (père et fils) lisent les caractères l’un après l’autre dans le fichier en utilisant la primitive système `read`, et les écrivent avec `write` sur la sortie standard.
 
-Expérimentez ce programme avec un fichier texte de taille assez grande. 
+Expérimentez ce programme avec un fichier texte de taille assez grande.
 
 **Questions :**
 
