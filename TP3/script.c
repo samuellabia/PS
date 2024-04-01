@@ -57,8 +57,12 @@ int main(int argc,char* argv[]){
             
                 //rediriger l'entree standard vers le fichier toto
                 //or toto était ouvert en écriture, l'ouvrir en lecture mtn? 
-                dup2(fd,STDIN_FILENO); // fd est notre entrée standard mtn
+                dup2(fd,STDIN_FILENO); //on rédirige la sortie standard vers notre fichier ouvert en lecture
                 execlp("grep","grep","^$1",NULL); //on exécute la commande.
+
+
+                //on redirige toto vers dev/null donc normalement
+                dup2(/dev/null,fd);
                 if (close(fd)==-1){ //tester les erreurs
                     raler("close fd grep");
                 }
