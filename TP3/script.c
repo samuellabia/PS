@@ -34,7 +34,7 @@ int main(int argc,char* argv[]){
         case 0:
             //on effectue  la redirection
             dup2(fd,STDOUT_FILENO); //la sortie standard est maintenant un synonyme du descripteur du fichier ouvert
-            execl("ps","ps","eauxx",NULL); //commande 1 à exécuter
+            execlp("ps","ps","eaux",NULL); //commande 1 à exécuter
             if(close(fd)==-1){
                 raler("close");
             }
