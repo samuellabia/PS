@@ -48,8 +48,6 @@ int main(int argc, char *argv[])
         dup2(tube1[1], STDOUT_FILENO); // on écrit normalement sur la sortie standard
         close(tube1[1]);
         execlp("ps", "ps", "eaux", NULL);
-
-        exit(0);
     }
 
 /*TUBE 2*/
@@ -67,16 +65,18 @@ int main(int argc, char *argv[])
         // lecteur num 1
         close(tube1[1]);
         close(tube2[0]); //fermer tous les paramètres inutiles  pour ce processus
-        //close(tube2[1]);
+        //close(tube2[1]); non car on doitrediriger la sortie standard vers cette entrée
 
-        dup2(tube1[0], STDIN_FILENO);
-        close(tube1[0]);                       // ensuite on ferme l'entrée ici ?
+        dup2(tube1[0], STDIN_FILENO); // son entrée standard est l'ectremite en lecture du tube
+        close(tube1[0]);
+        dup2(tube2[1], STDOUT_FILENO);
+        close(tube2[1]);
+                               // ensuite on ferme l'entrée ici ?
         execlp("grep", "grep", argv[1], NULL); // il exécute sa commande
 
         // close(tube[0]); // avant de fermer, rediriger sa lecture vers un autre élément du tube2?
-        dup2(tube2[1], STDOUT_FILENO); // faire en sorte que la sortie stanrard  pointe vers tube2[1]
+         // faire en sorte que la sortie stanrard  pointe vers tube2[1]
 
-        exit(0);
 
         // exit(0); pas c'exit car on devra rédiriger son contenu?
         // mais il écrit aussi dans la sortie standard
@@ -87,6 +87,10 @@ int main(int argc, char *argv[])
          close(tube2[1]);
          */
     }
+
+    close(tube1[0]);
+    close(tube1[1]); //le père ferme directement le tube avant de créer le troisème processus. 
+
     pid3 = fork(); // lecteur num 2 dernier wc
     if (pid3 == -1)
     {
@@ -100,15 +104,11 @@ int main(int argc, char *argv[])
         close(tube2[0]);
         execlp("wc", "wc", "-l", NULL);
     }
-    close(tube1[0]);
-    close(tube1[1]);
-    wait(NULL);
-    wait(NULL);
+    
      //le père attend la fin des deux premiers processus
     
     close(tube2[0]);
     close(tube2[1]);
-    wait(NULL);
 
 
 
