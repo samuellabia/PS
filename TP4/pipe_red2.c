@@ -7,37 +7,100 @@
 #include <stdlib.h>
 #include <sys/wait.h>
 
+
+//ps eaux | grep "ˆ<nom>" | wc -l
+
 void raler (const char * msg)
 {
     perror (msg);
     exit (EXIT_FAILURE);
 }
 
-int main(){
+int main(int argc, char* argv[]){
+    if (argc!=2){
+        fprintf(stderr,"Au moins %d arguments, dont votre nom ",2);
+    }
     int tube1[2],tube2[2];
     int pid1,pid2,pid3;
-
-
+    
     //on doit avoir au total 2 tubes
 
     /*TUBE 1 */
-    if (pipe1(tub1)==-1){
+    if (pipe(tube1)==-1){
         raler("pipe1");
     }
 
-    pid1=fork();
-
-
-
-
-
     /*TUBE 2*/
+    if (pipe(tube2)==-1){
+        raler("pipe2");
+    }
 
 
-    //on crée 3 processus fils 
+    pid1=fork(); //crée le premier fils 
+    if (pid1==-1){
+        raler("fork1");
+    }
+    else if (pid1==0){
+        //on écrit dans le tube
+        close(tube1[0]);
+
+        dup2(tube1[1],STDOUT_FILENO); //on écrit normalement sur la sortie standard
+        execlp("ps","ps","eaux",NULL);
+
+        close(tube1[1]);
+        exit(0);
+    }
+
+    else{
+        pid2=fork();
+        if (pid2==-1){
+            raler("fork");
+        }
+        else if (pid2==0){
+            //lecteur num 1
+            close(tube1[1]); 
+            dup2(tube1[0],STDIN_FILENO);
+            execlp("grep","grep",argv[1],NULL); //il exécute sa commande 
+
+            //close(tube[0]); // avant de fermer, rediriger sa lecture vers un autre élément du tube2?
+            dup2(tube2[1],tube1[0]); //faire en sorte que tube1[0] pointe vers tube2[1] 
+            close(tube1[0]); //ensuite on ferme l'entrée ici ? 
+            exit(0);
+
+            //exit(0); pas c'exit car on devra rédiriger son contenu? 
+                  //mais il écrit aussi dans la sortie standard
+            
+           /* //écrivain num 2 
+            close(tube2[0]);
+            dup2(tube2[1],STDOUT_FILENO);
+            close(tube2[1]);
+            */
+        }
+        else{
+            pid3=fork(); //lecteur num 2 dernier wc
+            if (pid3==-1){
+                raler("fork3");
+            }
+            else if(pid3==0){
+                close(tube2[1]);
+
+                dup2(tube2[0],STDIN_FILENO); //normalement il lit sur l'entrée standard
+                execlp("wc","wc","-l",NULL);
+                close(tube2[0]);
 
 
+            }
+        
+        }
+        close(tube1[0]);
+        close(tube1[1]);
+        close(tube2[1]);
+        close(tube2[0]);
+        wait(NULL);
+        wait(NULL);
+        wait(NULL);
 
 
+    }
     return 0;
 }
