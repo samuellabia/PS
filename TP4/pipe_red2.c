@@ -32,12 +32,6 @@ int main(int argc, char *argv[])
         raler("pipe1");
     }
 
-    /*TUBE 2*/
-    if (pipe(tube2) == -1)
-    {
-        raler("pipe2");
-    }
-
     pid1 = fork(); // crée le premier fils
     if (pid1 == -1)
     {
@@ -58,6 +52,11 @@ int main(int argc, char *argv[])
         exit(0);
     }
 
+/*TUBE 2*/
+    if (pipe(tube2) == -1)
+    {
+        raler("pipe2");
+    }
     pid2 = fork();
     if (pid2 == -1)
     {
@@ -67,6 +66,8 @@ int main(int argc, char *argv[])
     {
         // lecteur num 1
         close(tube1[1]);
+        close(tube2[0]); //fermer tous les paramètres inutiles  pour ce processus
+        //close(tube2[1]);
 
         dup2(tube1[0], STDIN_FILENO);
         close(tube1[0]);                       // ensuite on ferme l'entrée ici ?
@@ -103,9 +104,10 @@ int main(int argc, char *argv[])
     close(tube1[1]);
     wait(NULL);
     wait(NULL);
-
-    close(tube2[1]);
+     //le père attend la fin des deux premiers processus
+    
     close(tube2[0]);
+    close(tube2[1]);
     wait(NULL);
 
 
