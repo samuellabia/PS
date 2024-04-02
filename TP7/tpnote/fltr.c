@@ -20,7 +20,7 @@ int main (int argc, char * argv [])
     int tube1[2];
     int tube2[2];
     int p1,p2,p3;
-    int fd1, fd2, fd3,ret1, ret2, ret3, statut1,statut2, statut3;
+    int fd1, fd2, fd3,statut1,statut2, statut3;
     int nbCar;
     if (argc != 4)
     {
@@ -44,7 +44,7 @@ int main (int argc, char * argv [])
         close(tube1[0]);//ferme le tube en lecture
 
         //on ouvre le fichier entree
-        fd1=open(argv[1],O_RDONLY);
+        fd1=open(argv[1],O_RDONLY|O_CREAT,0666);
         if (fd1==-1){
             raler("open entree");
         }
@@ -94,7 +94,7 @@ int main (int argc, char * argv [])
 
             else if (tampon[0]==tampon[6]){ //on écrit dans le fichier rebut
             //on l'ouvre en écriture
-                fd2=open(argv[2],O_WRONLY);
+                fd2=open(argv[2],O_WRONLY|O_CREAT,0666);
                 if (fd2==-1){
                     raler("open 2");
                 }
@@ -159,10 +159,11 @@ int main (int argc, char * argv [])
 
         dup2(tube2[0],STDIN_FILENO); //on redirige l'entrée de la commande vers l'extrémité en lecture du tube
         //on ouvre fd3 en écriture
-        fd3=open(argv[3],O_WRONLY);
+        fd3=open(argv[3],O_WRONLY|O_CREAT,0666);
         if (fd3==-1){
             raler("open");
         }
+        dup2(fd3,STDOUT_FILENO); //rediriger la sortie vers ce ficgier 
 
         close(tube2[0]); //on la ferme d-ès qu'on a fini.
         execlp("cat","cat","-n",NULL); //
@@ -181,14 +182,18 @@ int main (int argc, char * argv [])
 
     else{
         // si l'un des fils 
-        if(){
+        if(WIFEXITED(statut1) && WIFEXITED(statut2) && WIFEXITED(statut3)){
+            exit(0);
 
         } 
 
-        else if(){
+        else if(WIFSIGNALED (statut1 ) || WIFSIGNALED ( statut2) || WIFSIGNALED ( statut3)){
+            exit(2);
+
 
         }
         else{
+            exit(1);
 
         }
     }
