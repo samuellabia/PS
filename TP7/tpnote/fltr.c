@@ -61,7 +61,7 @@ int main(int argc, char *argv[])
 
         close(tube1[1]);                     // ferme l'entrée en lecture du tube
         close(fd1);                          // ferme le fichier
-        execlp("tr", "tr", "#", "01", NULL); // exécute la commande
+        execlp("tr", "tr", ".#", "01", NULL); // exécute la commande
         raler("execlp");
 
         // exécute le programme standard "tr" avec les arguments ".#" et "01"
@@ -93,7 +93,7 @@ int main(int argc, char *argv[])
             raler("open 2");
         }
 
-        // on lit l'extremité du tube[0] en lecture
+        // on lit l'extremité du tube1[0] en lecture
         while ((nbCar = read(tube1[0], tampon, sizeof(tampon))) > 0)
         {
             if (nbCar == -1)
