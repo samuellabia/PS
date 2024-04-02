@@ -27,7 +27,7 @@ int main(){
         raler("fork1");
     }
     else if (pid1==0){
-        //processus écrivain  donc ls
+        //premier processus écrivain  donc ls
         close(tube[0]);
 
         //  execlp("ls","ls","-l",NULL);  commande écrit par défaut sur la sortie stantard 
@@ -49,7 +49,7 @@ int main(){
         }
 
         else if(pid2==0){
-            //processus lecteur donc wc
+            //deuxième processus lecteur donc wc
 
             close(tube[1]);
             //execlp("wc","wc","-l",NULL); prend l'entrée standard par défaut 
@@ -65,11 +65,12 @@ int main(){
             exit(0);
         }
 
+        close(tube[0]); //6 closes ici 
+        close(tube[1]);
 
         wait(NULL);
         wait(NULL);
-        close(tube[0]); //6 closes ici 
-        close(tube[1]);
+        
         return 0;
     }
  
