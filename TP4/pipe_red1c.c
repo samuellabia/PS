@@ -26,20 +26,7 @@ int main(){
     if (pid1==-1){
         raler("fork1");
     }
-
-    else if (pid1>0){
-        pid2=fork(); //on crée le second processus fils.
-        if (pid2==-1){
-            raler("fork2");
-        }
-        wait(NULL);
-        wait(NULL);
-        close(tube[0]); //6 closes ici 
-        close(tube[1]);
-    }
- 
-
-    if (pid1==0){
+    else if (pid1==0){
         //processus écrivain  donc ls
         close(tube[0]);
 
@@ -47,26 +34,45 @@ int main(){
         //alors redirection d'abord
 
         dup2(tube[1],STDOUT_FILENO); //on écrira alors sur l'extremité ecriture
+
+        execlp("ls","ls","-l",NULL);
         close(tube[1]);
         exit(0);
 
     }
 
-    if (pid2==0){
-        //processus lecteur donc wc
+    else {
+        pid2=fork(); //on crée le second processus fils.
 
+        if (pid2==-1){
+            raler("fork2");
+        }
+
+        else if(pid2==0){
+            //processus lecteur donc wc
+
+            close(tube[1]);
+            //execlp("wc","wc","-l",NULL); prend l'entrée standard par défaut 
+
+            //alors redirection vers la partie écriture du tube 
+
+            dup2(tube[0],STDIN_FILENO);
+
+            //on exécute ainsi la commande 
+            execlp("wc","wc","-l",NULL);
+
+            close(tube[0]); //on ferme l'extrémité utilisée
+            exit(0);
+        }
+
+
+        wait(NULL);
+        wait(NULL);
+        close(tube[0]); //6 closes ici 
         close(tube[1]);
-        //execlp("wc","wc","-l",NULL); prend l'entrée standard par défaut 
-
-        //alors redirection vers la partie écriture du tube 
-
-        dup2(tube[0],STDIN_FILENO);
-
-        close(tube[0]); //on ferme l'extrémité utilisée
-        exit(0);
-
+        return 0;
     }
-
+ 
 
 
     return 0;
