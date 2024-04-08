@@ -48,7 +48,7 @@ int main(int argc, char *argv[])
     {
 
         // redirige son entrée standard v entree
-        entree = open(argv[1], O_RDONLY | O_CREAT, 0666); // on ouvre le fichier d'abord en lecture
+        entree = open(argv[1], O_RDONLY); // on ouvre le fichier d'abord en lecture
         if (entree == -1)
         {
             raler("open entree");
