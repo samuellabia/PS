@@ -124,6 +124,10 @@ int main(int argc, char *argv[])
             {
                 raler("read  dans P2");
             }
+            if (nbLus<8){
+                exit(EXIT_FAILURE);
+
+            }
             if (bloc[0] == bloc[6])
             {
                 // on écrit dans le fichier rebut
