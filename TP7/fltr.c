@@ -28,6 +28,7 @@ int main(int argc, char *argv[])
 
     /* à vous d'écrire le reste */
     int rebut, entree, sortie, T12[2], T23[2], statut1, statut2, statut3;
+
     ssize_t nbLus, nbEcrits, nbEcritsTube;
     pid_t P1, P2, P3;
     char bloc[8]; // blocs de 8 octets
@@ -195,7 +196,14 @@ int main(int argc, char *argv[])
 
     if (WIFEXITED(statut1) && WIFEXITED(statut2) && WIFEXITED(statut3))
     {
-        exit(0);
+
+        if (WEXITSTATUS(statut1)==0 && WEXITSTATUS(statut2)==0 && WEXITSTATUS(statut3)==0 ){
+            exit(0);
+        }
+        else{
+            exit(1);
+        }
+        
     }
     else if (WIFSIGNALED(statut1) || WIFSIGNALED(statut2) || WIFSIGNALED(statut3))
     {
