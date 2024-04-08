@@ -68,13 +68,13 @@ int main(int argc, char *argv[])
             raler("dup2 T12 P1");
         }
 
-        if (close(T12[1]) == -1)
+        if (close(T12[1]) == -1) //on ferme l'extemite utilisée
         {
             raler("close T12[1]");
         };
 
-        // on ferme en suite
-        if (close(entree) == -1)
+    
+        if (close(entree) == -1) //on ferme le fichier utilisé
         {
             raler("close entree");
         }
@@ -116,7 +116,7 @@ int main(int argc, char *argv[])
             raler("close T23 P2");
         }
 
-        while ((nbLus = (read(T12[0], bloc, sizeof(bloc)))) > 0)
+        while ((nbLus = (read(T12[0],bloc,sizeof(bloc)))) > 0)//on lit des blocsde 8 octets
         { // on fait une lecture
             // écrit des données soit dans le coté en écriture du tube T23 , soit dans le fichier rebut
             if (nbLus == -1)
@@ -166,7 +166,7 @@ int main(int argc, char *argv[])
 
     else if (P3 == 0)
     {
-        sortie = open(argv[2], O_WRONLY | O_CREAT, 0666); // on ouvre le fichier sortie
+        sortie = open(argv[3], O_WRONLY | O_CREAT, 0666); // on ouvre le fichier sortie
         if (sortie == -1)
         {
             raler("open sortie");
