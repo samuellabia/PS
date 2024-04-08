@@ -32,7 +32,7 @@ int main(int argc, char *argv[])
     */
 
     /* à vous d'écrire le reste */
-    int rebut, entree, sortie, T12[2], T23[2];
+    int rebut, entree, sortie, T12[2], T23[2],statut1,statut2, statut3;
     ssize_t nbLus, nbEcrits, nbEcritsTube;
     pid_t P1, P2, P3;
     char bloc[8]; // blocs de 8 octets
@@ -61,10 +61,10 @@ int main(int argc, char *argv[])
             raler("open entree");
         }
 
-        if (dup2(entree, 0) == -1)
+        if (dup2(entree,STDIN_FILENO) == -1)
         { // l'entree standard 0  devient un synomnyme de entree
 
-            raler("dup2 entree P1")
+            raler("dup2 entree P1");
         }
 
         // redirige sa sortie standard vers le coté en écriture du tube T12*/ donc il écrit dans T12
@@ -78,17 +78,17 @@ int main(int argc, char *argv[])
 
         if (close(T12[1]) == -1)
         {
-            raler("close T12[1]")
+            raler("close T12[1]");
         };
 
         // on ferme en suite
         if (close(entree) == -1)
         {
-            raler("close entree")
+            raler("close entree");
         }
 
         // 3exécute tr avec ".#"" et "01"
-        excelp("tr", "tr", ".#", "01");
+        execlp("tr", "tr", ".#", "01",NULL);
     }
 
     close(T12[1]);
@@ -115,7 +115,7 @@ int main(int argc, char *argv[])
     {
 
         rebut = open(argv[2], O_WRONLY | O_CREAT, 0666); // on ouvre le fichier en mode écriture
-        if (rebut = -1)
+        if (rebut == -1)
         {
             raler("open rebut");
         }
@@ -125,7 +125,7 @@ int main(int argc, char *argv[])
             raler("close T12 P2");
         } // on ferme le cote d'ecriture
 
-        while (nbLus = read(T12[0], bloc, sizeof(bloc)) > 0)
+        while ((nbLus = (read(T12[0], bloc, sizeof(bloc)))) > 0)
         { // on fait une lecture
             // écrit des données soit dans le coté en écriture du tube T23 , soit dans le fichier rebut
             if (nbLus == -1)
@@ -167,7 +167,7 @@ int main(int argc, char *argv[])
             raler("close T12[0] P2");
         }
 
-        exit(EXIT_SUCCESS)
+        exit(EXIT_SUCCESS);
     }
     P3 = fork();
     if (P3 == -1)
@@ -188,19 +188,34 @@ int main(int argc, char *argv[])
 – redirige sa sortie standard vers le fichier sortie*/
         close(T23[1]);
 
-        dup2(T23[0],0); //redirection entre standard
-        dup2(sortie,1); //redir sortie std
+        dup2(T23[0],STDIN_FILENO); //redirection entre standard
+        dup2(sortie,STDOUT_FILENO); //redir sortie std
 
         close(T23[0]);
         close(sortie);
 
-        execlp("cat","cat","-n");
+        execlp("cat","cat","-n",NULL);
 
     }
 
     //père
     close(T23[0]);
     close(T23[1]);
+    wait(&statut1);
+    wait(&statut2);
+    wait(&statut3);
+
+    if (WIFEXITED(statut1) && WIFEXITED(statut2) && WIFEXITED(statut3) ){
+        exit(0);
+    }
+    else if (WIFSIGNALED(statut1) || WIFSIGNALED(statut2) || WIFSIGNALED(statut3)){
+        exit(2);
+
+    }
+    else{
+        exit(1);
+
+    }
 
 
 
