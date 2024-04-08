@@ -25,11 +25,6 @@ int main(int argc, char *argv[])
         fprintf(stderr, "Usage: %s entree rebut sortie\n", argv[0]);
         exit(EXIT_FAILURE);
     }
-    /*
-      argv[1] : nom du fichier entree
-      argv[2] : nom du fichier rebut
-      argv[3] : nom du fichier sortie
-    */
 
     /* à vous d'écrire le reste */
     int rebut, entree, sortie, T12[2], T23[2],statut1,statut2, statut3;
@@ -39,12 +34,12 @@ int main(int argc, char *argv[])
 
 
 
-    /*TUBE 1*/
+    /*TUBE 12 entre P1 et P2*/
     if (pipe(T12) == -1)
     {
         raler("pipe T12");
     }
-    // on crée les processsus P1 et P2
+    
 
     P1 = fork();
     if (P1 == -1)
@@ -54,7 +49,7 @@ int main(int argc, char *argv[])
     else if (P1 == 0)
     {
 
-        // redirige son entrée standard vers le fichier entree
+        // redirige son entrée standard v entree
         entree = open(argv[1], O_RDONLY | O_CREAT, 0666); // on ouvre le fichier d'abord en lecture
         if (entree == -1)
         {
@@ -71,7 +66,7 @@ int main(int argc, char *argv[])
 
         close(T12[0]); // on ferme celui en lecture
 
-        if (dup2(T12[1], 1) == -1)
+        if (dup2(T12[1], STDOUT_FILENO) == -1)
         {
             raler("dup2 T12 P1");
         }
@@ -90,12 +85,6 @@ int main(int argc, char *argv[])
         // 3exécute tr avec ".#"" et "01"
         execlp("tr", "tr", ".#", "01",NULL);
     }
-
-    close(T12[1]);
-    close(T12[0]);
-    
-
-
 
 
     /*TUBE 2*/
@@ -169,6 +158,10 @@ int main(int argc, char *argv[])
 
         exit(EXIT_SUCCESS);
     }
+
+    close(T12[1]); // le père ferme le tube T12 
+    close(T12[0]);
+    
     P3 = fork();
     if (P3 == -1)
     {
@@ -198,10 +191,10 @@ int main(int argc, char *argv[])
 
     }
 
-    //père
-    close(T23[0]);
+    /
+    close(T23[0]); //ferme le deuxièeme tube
     close(T23[1]);
-    wait(&statut1);
+    wait(&statut1); //attend  ses fils
     wait(&statut2);
     wait(&statut3);
 
@@ -216,8 +209,5 @@ int main(int argc, char *argv[])
         exit(1);
 
     }
-
-
-
 
 }
