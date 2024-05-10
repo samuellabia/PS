@@ -15,11 +15,8 @@ void f (int sig){
             write(1,message,sizeof(message));
             break;
 
-    }
-   
-    
+    } 
 }
-
 
 int main(){
 
@@ -29,11 +26,11 @@ int main(){
     struct sigaction s;
     s.sa_handler=f;
     s.sa_flags=0;
-    sigemptyset(&s.sa_mask);
-    sigaction(SIGUSR1,&s,NULL);
+    sigemptyset(&s.sa_mask); //on met le masque à 0 
+    sigaction(SIGUSR1,&s,NULL); //le handler réagit à SIGUSR1
 
     //usage de sigsuspend
-    sigsuspend(&masque);
+    sigsuspend(&masque); //le programme attend les signaux non masqués, ici aucun signal n'est masqué 
 
 
 

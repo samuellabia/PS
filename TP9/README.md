@@ -36,6 +36,7 @@ Lancez votre programme avec `&` pour le mettre en arrière plan, puis utilisez l
 1. Quelle est la différence entre écoute active et écoute passive ?
 2. Quelle solution est à proscrire et pourquoi ?
 
+
 ## Exercice 2 : section critique
 
 Modifiez le programme `ecoute_passive.c` et appelez-le `ecoute_passive2.c`.  
