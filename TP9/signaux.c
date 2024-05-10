@@ -3,50 +3,50 @@
 #include <stdio.h>
 #include <unistd.h>
 
+// faire un sigaction pour chaque signal
+// SIGSTOP ET SIGKILL
 
-//faire un sigaction pour chaque signal
+/*Écrivez un programme qui attend l’arrivée d’un signal (entre 1 et 31), affiche sa signification (par exemple : `illegal instruction` pour `SIGILL`)  puis se termine.
+Vous pouvez utiliser la fonction de bibliothèque `psignal` pour afficher la signification d’un signal.
+L'affichage ne se fera pas dans la fonction traitante.
+Vous testerez votre programme avec la commande `kill`.*/
 
+volatile sig_atomic_t signal_recu = 0;
 
-
-
-//SIGSTOP ET SIGKILL
-
-
-
-
-void f(int sig){
-    //pas faire d'affichage mais un 
-    psignal(sig, NULL); //on affiche dans le traitant
+void f(int sig)
+{
+    signal_recu = sig; // pas faire d'affichage mais un  //psignal(sig, NULL); //on affiche dans le traitant
 }
 
-//utiliser une variable globale pour chaque signal , ici un tableau par exemple.
-
-
-
-
-
-int main(){
-    
-    int signaux[31];
-    for ()
+int main()
+{
+    // initialise sigaction
     struct sigaction s;
-    sigetmptyset(&s.sa_mask);
-    sigaction()
-    //sigdelset(&s.sa_mask,SIGSTOP);
-    //sigdelset(&s.sa_mask,SIGKILL);
+    s.sa_handler = f;
+    sigemptyset(&s.sa_mask);
+    s.sa_flags = 0;
 
-    int i;
-
-    for (i=0;i>31;i++){
-
+    // masque pour sigsuspend?
+    sigset_t masque, ancien;
+    sigfillset(&masque);
+    
+    for (int i = 1; i <= 31; i++)
+    {
+        if (i != SIGSTOP && i != SIGKILL)
+        {
+            sigaction(i, &s, NULL); // on définit l'action pour chasue signal
+            sigdelset(&masque, i);
+        }
     }
 
 
-
-
-
-    while(){
-
+    //section critique
+    sigprocmask(SIG_BLOCK, &masque, &ancien); //onlboque  temporaieme les signaux
+    
+    while (signal_recu ==0)
+    {
+        sigsuspend(&masque);
     }
-
+    psignal(signal_recu,"Signal recu");
+    sigprocmask(SIG_SETMASK, &ancien, NULL);
 }
