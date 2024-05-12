@@ -15,36 +15,49 @@ void raler (const char * msg)
 }
 
 int main(){
-    int raison;
-    char msg[]="Je suis le père et je transmets ce message à mon fils";
-    char recu[4096];
+    int raison; //variable utilisée par wait
+
+    //message à transmettre
+    char msg[]="Je suis le père et je transmets ce message à mon fils"; //attention à ne pas écrire char* message=""
+    char recu[59];
     int pid;
     
-    int tube[2];
+    int tube[2]; //tube avant le fork
     if((pipe(tube))==-1){
         raler("pipe");
     }
-    pid=fork();
+
+    pid=fork(); //on crée le processus fils
     switch (pid){
-        case -1:{
+        case -1:
             raler("fork");
-        }
-        case 0:{
-            close(tube[1]);
-            read(tube[0],recu,sizeof(recu));
+            break;
+        
+        case 0:
+            close(tube[1]); //le fils va lire donc on ferme l'extremité en écriture d'abord
+            read(tube[0],recu,sizeof(recu)); //il lit l'entree en lecture et stocke son contenu dans recu
+             //une fois le traitement fini on ferme l'extremite en écriture du tube
+            
+            
+            printf("%s\n",recu); //on affiche le message 
             if (close(tube[0])==-1){
                 raler("close fils");
             }
-            printf("%s\n",recu);
-            exit(0);
+            exit(0); //toujours faire un exit pour les processus 
+            break;
         
 
-        }
 
-        default:{
+
+        default: //père  qui écrit dans tube[1]
             
-            close(tube[0]);
-            write(tube[1],msg,sizeof(msg));
+            if (close(tube[0])==-1){
+                raler("close tube[0]");
+            } //donc on ferme tube[0]: extremité en lecture
+
+            if(write(tube[1],msg,sizeof(msg))==-1){
+                raler("write");
+            } //il écrit dans tube[1] le message 
             
              //ferme l'extrémité en lecture
              //va écrirre dans l'entrée standard
@@ -69,7 +82,7 @@ int main(){
             else
                 printf ( "autre raison\n" ) ;
 
-        }
+        
 
 
 

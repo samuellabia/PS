@@ -8,7 +8,6 @@
 #include <fcntl.h>
 
 
-
 void raler (const char * msg)
 {
     perror (msg);
@@ -21,7 +20,7 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
     //ssize_t n ; //pour appeler  la fonction read 
     //le dossier dans lequel effectuer une recherche récursive
     DIR *rep; //pour ouvrir le répertoire et lire ses entrées
-    struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
+    struct dirent *entree; //obtenir des informations sur chaque entrée de répertoire
     struct stat infos; //les informations du fichier à lire, régulier ou non
     rep=opendir(cheminDossierCourant);
     if (rep==NULL){
@@ -29,19 +28,16 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
     }
 
     int fichier_regulier; //ourvrir le fichier à lire
-
-
     char cheminFichier[256]; //chemin du fichier à afficher récursivement avec le nom du fichier et le cheminDossierCourant
 
-
-    while((repertoire=readdir(rep))!=NULL){
-        char* nomFichier=repertoire->d_name; //on stocke le nom dans nomfichier
+    while((entree=readdir(rep))!=NULL){
+        char* nomFichier=entree->d_name; //on stocke le nom dans nomfichier
         if(strcmp(nomFichier,".")!=0 && strcmp(nomFichier,"..")!=0) //on ignore les dossiers . et ..
         {
             
             
             
-            //on concaténne pour obtenir le chemin complet du fichier
+            //on concatène pour obtenir le chemin complet du fichier
             snprintf(cheminFichier,sizeof(cheminFichier),"%s/%s",cheminDossierCourant,nomFichier); //ici nomFichier ets le nom d'un fichier régulier ou d'un répertoire
             //on appelle stat pour savoir s'il s'agit d'un fichier ou d'un répertoire
             if((lstat(cheminFichier,&infos))==-1){
@@ -49,18 +45,16 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
             }
 
             if(S_ISREG(infos.st_mode)){ 
-                //cas fichier régulier
-                fichier_regulier=open(cheminFichier,O_RDONLY);
+                fichier_regulier=open(cheminFichier,O_RDONLY); //on ouvre le fichier en mode lecture
                 if(fichier_regulier==-1){
                     raler("open");
                 }
+
                 //on stocke la taille du texte et on crée un tableau pour le buffer
-
-                char buffer[4096]; //on essaiera de lire caractère par caractère car par blocs il se peut que l'on ait bien le mot sans le lire car il ne sera pas à une position mutiple de taille_texte
-
+                char buffer[4096]; 
     
                 //boucle de lecture et de comparaison
-                //int index=0; //position des caractères lus dans le fichier
+
                 while((read(fichier_regulier,&buffer,sizeof(buffer)-1))>0){ //tant qu'on a pas fini la lecture du fichier
                     buffer[sizeof(buffer) - 1] = '\0'; // on ajoute le caractère de fin de chaine
                     if (strstr(buffer,texte)!=NULL){ //on vérifie si le texte est une sous chaine de buffer
@@ -71,7 +65,6 @@ void cherche_chaine(char* texte,char* cheminDossierCourant){
                 close(fichier_regulier); //on ferme le fichier
             } 
             else if (S_ISDIR(infos.st_mode)){
-                //on modifie le nom du dossier courant pour contenir le chemin du dossier du début
 
                 cherche_chaine(texte,cheminFichier); //on appelle récursivement la méthode
             }

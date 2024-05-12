@@ -33,7 +33,7 @@ https://moodle.unistra.fr/pluginfile.php/230879/mod_resource/content/3/fonction_
 On souhaite afficher les attributs suivants :
 
 * l'UID et le GID du fichier 
-* la taille  
+* la taille
 * le type du fichier : "régulier" ou "répertoire" (on traitera uniquement ces deux cas)
 * la représentation en **octal** des permissions du fichier
 

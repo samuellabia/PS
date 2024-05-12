@@ -1,0 +1,33 @@
+"fork1
+
+1. Ecrire wait avant le printf du père  si on veut que le père affiche son message après le fils.
+2. Pour que le fils devienne zombie, il faudrait juste ne pas effectuer de wait dans le cas du père.
+3. Pour que le fils devienne orphelin,il faudrait, en plus de ne  pas faire de wait, que le père se termine avant le fils, on pourrait faire en sorte que le fils exécute par exemple ue boucle infinie comme ça on est sur que le père se termmine avant lui.
+
+
+#fork2
+1. l'ordre est aléatoire.
+2. Dépend de l'ordonnanceur du système d'exploitation.
+
+#run.c
+
+1. Il faut utiliser execvp avec char* argv[] décalé d'une adresse  car le nom du programme  est aussi compté: ce qui ne m'intéresse pas
+2. Le processus fils renvoie 1 quand la commande existe mais que les arguments sont erronés . 
+Par exemple en faisant ./run wc -l fichier avec fichier qui n'existe pas dans le dossier danns lequel j'exécute la commande
+
+
+
+#fork3.c
+
+1. Oui il est  bien formé, c'est du au positionnement de la tete de lecture qui est partagée par les deux processus.
+2. Ils sont bien égaux. La taille du fichier donne bien la somme des tailles lus par chacun des processus. 
+3. Si le fichier est ouvert après l'appel à fork, les deux processus le lisent indépedamment en entier le fichier. 
+
+#script.c
+
+1. Deux processus (sans le echo qui sera juste mimé par write).
+2. En ouvrant d'abord les fichiers soit en lecture pour rédiriger vers l'entrée ou en écriture pour rédiriger en sortie, ensuite user de dup2(ancien descrip, nouveau descrip).
+Par exemple pour rédiriger toto vers l'entrée standard (ouvert en lecture), faire dup2(toto,STDIN_FILENO).
+
+3. Le caractère ;
+4. Le caractère && est censé attendre, d'ou processus père? 

@@ -23,7 +23,6 @@ int main(int argc,char* argv[]){
     pid_t pid,p; 
     int raison;
 
-
     switch (pid= fork()){
         case -1:
             raler("fork");

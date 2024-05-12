@@ -35,7 +35,7 @@ int main(){
     struct sigaction s; 
     s.sa_handler=f;
     s.sa_flags=0;
-    sigemptyset(&s.sa_mask); //on met le masque à 0 
+    sigemptyset(&s.sa_mask); //on met le masque à 0 s
     sigaction(SIGUSR1, &s, NULL);
     sigaction(SIGINT, &s, NULL);
 
@@ -48,7 +48,7 @@ int main(){
     sigprocmask(SIG_BLOCK,&tous,&ancien); //je bloque tous les signaux != SIGINT et SIGUSR1
     
     //tant que le signal n'est pas sigint
-    while(signal_SIGINT!=1){
+    if(!signal_SIGINT){
         sigsuspend(&masque);
         if (signal_SIGUSR1==1){
             printf("%s",message_usr1 );

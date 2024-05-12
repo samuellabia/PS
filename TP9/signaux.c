@@ -38,15 +38,15 @@ int main()
             sigdelset(&masque, i);
         }
     }
-
-
-    //section critique
-    sigprocmask(SIG_BLOCK, &masque, &ancien); //onlboque  temporaieme les signaux
     
-    while (signal_recu ==0)
+    //section critique
+    sigprocmask(SIG_BLOCK, &masque, &ancien); //onlboque  temporaieme les signaux y compris celuoi que l'on veut écouter
+    
+    if (signal_recu ==0)
     {
         sigsuspend(&masque);
     }
-    psignal(signal_recu,"Signal recu");
+    psignal(signal_recu,"Signal recu"); //une fois ici le processus est rétabli
     sigprocmask(SIG_SETMASK, &ancien, NULL);
+    //fin section critique
 }

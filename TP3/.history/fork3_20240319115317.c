@@ -1,0 +1,51 @@
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+int main(int argc, char* argv[]){
+    if (argc!=2){
+        print("Nombre d'arguments différents de 2");
+    }
+
+    int pid,fd;
+    //on ouvre le fichier en lecture 
+    fd=open(argv[1],O_RDONLY);
+    if (fd==-1){
+        raler("open");
+    }
+    char tampon[4096];
+    int carFils=0;
+    int carPere=0;
+    //on crée les processus 
+    switch(pid=fork()){
+        case -1:
+        raler("fork");
+
+        case 0:
+        
+        /*if (read(fd,tampon,sizeof(tampon))==-1){
+            raler("read");
+        }*/
+        while(carFils=(read(fd,tampon,sizeof(tampon)))>0){
+            if (carFils==-1){
+                raler("read");
+            }
+
+        }
+
+        default:  
+        if (read(fd,tampon,sizeof(tampon))==-1){
+            raler("read");
+        }
+
+        
+
+
+    }
+
+}

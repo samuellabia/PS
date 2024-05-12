@@ -1,0 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <dirent.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+
+
+void cherche_chaine(char* cheminDossierCourant){
+    //le texte à trouver ou pas s'il n'existe pas 
+    char* texte= argv[1]; // qui est le premier argument après le nom du programme
+
+    //le dossier dans lequel effectuer une recherche récursive
+    DIR rep; //pour ouvrir le répertoire et lire ses entrées
+    struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
+
+    int fichier
+
+    
+    //quand on arrive à lire correctement le répertoire et garder les informations dans la structure repertoire
+    while((repertoire=readdir(rep))!=NULL){
+        //lire le fichier et chercher s'il contient la chaine
+
+        printf("%s",repertoire->d_name); //on ne l'affiche que s'il contient la chaine 
+
+    }
+
+}
+int main(int argc, char* argv[]){
+    //en premier on vérifie si le nb d'argument est correct
+    if (argc!=3){
+        printf("Nombre d'arguments incorrect, différent de 3");
+        exit(1);
+
+    }
+
+    //UNE fois que la commande est bien écrite,
+    
+
+
+}

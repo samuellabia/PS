@@ -42,8 +42,6 @@ int main(int argc,char* argv[]){
             }
 
     }
-
-    if(pid1>0){
         pid2=fork();
         switch(pid2){
             case -1:
@@ -78,7 +76,6 @@ int main(int argc,char* argv[]){
 
 
         }
-    }
 
 
 

@@ -1,0 +1,4 @@
+run.c
+
+1 IL faut utiliser execvp avec char* argv[] décalé d'une adresse  car le nom du programme  est aussi compté: ce qui ne m'intéresse pas
+

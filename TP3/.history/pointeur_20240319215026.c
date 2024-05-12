@@ -1,0 +1,7 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int maint(){
+
+    int tab[4]={1,2,3,4};
+}

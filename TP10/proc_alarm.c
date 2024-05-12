@@ -5,6 +5,7 @@
 #include <sys/wait.h>
 #include <string.h>
 
+
 volatile sig_atomic_t signal_recu = 0;
 char* fin = "Je suis arreté\n";
 char* message = "J'exécute la fonction traite\n";

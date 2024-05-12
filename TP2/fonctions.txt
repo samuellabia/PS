@@ -1,0 +1,264 @@
+READ(2)                                         Manuel du programmeur Linux                                         READ(2)
+
+NOM
+       read - Lire depuis un descripteur de fichier
+
+SYNOPSIS
+       #include <unistd.h>
+
+       ssize_t read(int fd, void *buf, size_t count);
+
+DESCRIPTION
+       read() lit jusqu'à count octets depuis le descripteur de fichier fd dans le tampon pointé par buf.
+
+       Sur  les fichiers permettant le positionnement, l'opération de lecture a lieu à la position actuelle dans le fichier
+       et elle est déplacée du nombre d'octets lus. Si la position actuelle dans le fichier est à  la  fin  du  fichier  ou
+       après, aucun octet n'est lu et read() renvoie zéro.
+
+       Si count vaut zéro, read() pourrait détecter les erreurs décrites ci-dessous. En l’absence d'erreur, ou si read() ne
+       vérifie pas les erreurs, un read() avec un count de 0 renvoie zéro et n'a pas d'autres effets.
+
+       Selon POSIX.1, si count est supérieur à SSIZE_MAX, le résultat est défini par l'implémentation ; voir les NOTES pour
+       la limite supérieure sous Linux.
+
+VALEUR RENVOYÉE
+       En  cas  de  succès, le nombre d'octets lus est renvoyé (zéro indique une fin de fichier), et la tête de lecture est
+       avancée de ce nombre. Le fait que le nombre renvoyé soit plus petit que le nombre demandé n'est pas une erreur. Cela
+       se produit, par exemple, s'il y a moins d'octets disponibles (parce qu'on était peut-être près de la fin du fichier,
+       ou parce qu'on lit depuis un tube ou un terminal) ou bien si read() a été interrompu par un signal. Voir les NOTES.
+
+       En cas d'erreur, -1 est renvoyé et errno est positionné correctement. Dans ce cas, il n'est pas précisé si la  posi‐
+       tion du fichier (s'il y en a) change.
+
+ERREURS
+       EAGAIN Le  descripteur  de  fichier fd fait référence à un fichier autre qu'un socket et a été marqué comme non blo‐
+              quant (O_NONBLOCK), et la lecture devrait bloquer. Voir open(2) pour plus de détails  sur  l'attribut  O_NON‐
+              BLOCK.
+
+       EAGAIN ou EWOULDBLOCK
+              Le  descripteur  de fichier fd fait référence à un socket et a été marqué comme non bloquant (O_NONBLOCK), et
+              la lecture devrait bloquer. POSIX.1-2001 permet de renvoyer l'une ou l'autre  des  erreurs  dans  ce  cas  et
+              n'exige  pas  que  ces constantes aient la même valeur. Une application portable devrait donc tester les deux
+              possibilités.
+
+       EBADF  fd n'est pas un descripteur de fichier valable ou n'est pas ouvert en lecture.
+
+       EFAULT buf pointe en dehors de l'espace d'adressage accessible.
+
+       EINTR  read() a été interrompu par un signal avant d'avoir eu le temps de lire quoi  que  ce  soit ;  consultez  si‐
+              gnal(7).
+
+       EINVAL Le  descripteur  fd  correspond à un objet qu'il est impossible de lire. Ou bien le fichier a été ouvert avec
+              l'attribut O_DIRECT, et l'adresse de buf, la valeur de count ou la position actuelle de la tête de lecture ne
+              sont pas alignées correctement.
+
+       EINVAL fd  a  été  créé  par  un  appel à timerfd_create(2) et une mauvaise taille de tampon a été donnée à read() ;
+              consultez timerfd_create(2) pour plus d'informations.
+
+       EIO    Erreur d'entrée-sortie. Cela arrive, par exemple, si un processus est dans un groupe en arrière-plan et tente
+              de  lire  depuis  le  terminal  qui  le gère et soit il ignore, soit il bloque un signal SIGTTIN, ou bien son
+              groupe est orphelin. Cela arrive également si une erreur d'entrée-sortie de bas niveau s'est produite pendant
+              la lecture d'un disque ou d'une bande. Une autre cause possible de EIO sur les systèmes de fichiers en réseau
+              est la présence d'un verrou consultatif sur le descripteur de fichier et le fait qu'il a été perdu.  Voir  la
+              section Perte de verrou de fcntl(2) pour plus de détails.
+
+       EISDIR fd est un répertoire.
+
+       D'autres erreurs peuvent se produire suivant le type d'objet associé à fd.
+
+CONFORMITÉ
+       SVr4, 4.3BSD, POSIX.1-2001.
+
+NOTES
+       Les types size_t et ssize_t sont respectivement des types de données d’entiers non signés et signés indiqués par PO‐
+       SIX.1.
+
+       Sur Linux, read() (et les appels système équivalents) transfèreront au maximum 0x7ffff000 (2 147 479 552) octets  et
+       renverront le nombre d'octets transférés (cela est vrai aussi bien sur des systèmes 32 que 64 bits).
+
+       Sur  un système de fichiers NFS, la lecture de petites quantités de données ne mettra à jour l'horodatage du fichier
+       que lors de la première lecture. Les lectures suivantes ne modifieront pas cette heure. Cela est dû  à  la  mise  en
+       cache  des  attributs  côté  client, car la plupart, si ce n'est tous les clients NFS, mettent à jour sur le serveur
+       st_atime (heure de dernier accès au fichier), et les lectures côté client satisfaites par le cache du  client  n'ef‐
+       fectueront  pas la mise à jour de st_atime sur le serveur, car il n'y a pas de lecture du côté serveur. La véritable
+       sémantique UNIX peut être obtenue en désactivant le cache des attributs du côté client, mais généralement cela  aug‐
+       mente sensiblement la charge du serveur et dégrade les performances.
+
+BOGUES
+       Selon POSIX.1-2008/SUSv4, Section XSI 2.9.7 (« Thread Interactions with Regular File Operations ») :
+
+           Toutes  les  fonctions suivantes doivent être atomiques et ne pas se perturber mutuellement pour ce qui concerne
+           les effets spécifiés dans POSIX.1-2008 lorsqu'elles opèrent sur les fichiers normaux ou  sur  les  liens  symbo‐
+           liques : ...
+
+       read() et readv(2) figurent parmi les API listées par la suite. En outre, la mise à jour du décalage de fichier fait
+       partie des effets qui doivent être atomiques pour les threads (et pour les processus). Cependant, dans les  versions
+       de  Linux  antérieures à 3.14, cela n'était pas le cas : si deux processus partageant un même descripteur de fichier
+       ouvert (consultez open(2)) effectuaient une action read() (ou  readv(2))  simultanément,  alors  les  opération  E/S
+       n'étaient  pas  atomiques pour ce qui concernait la mise à jour du décalage de fichier. En conséquence, les lectures
+       effectuées par les deux processus pouvaient se chevaucher au niveau des blocs des données récupérées (de  façon  in‐
+       correcte). Ce problème a été résolu dans Linux 3.14.
+
+VOIR AUSSI
+       close(2),  fcntl(2),  ioctl(2), lseek(2), open(2), pread(2), readdir(2), readlink(2), readv(2), select(2), write(2),
+       fread(3)
+
+COLOPHON
+       Cette page fait partie de la publication 5.10 du projet man-pages Linux. Une description du projet et  des  instruc‐
+       tions  pour  signaler  des  anomalies  et  la  dernière  version  de  cette  page  peuvent être trouvées à l'adresse
+       https://www.kernel.org/doc/man-pages/.
+
+TRADUCTION
+       La traduction française de cette page de manuel a été  créée  par  Christophe  Blaess  <https://www.blaess.fr/chris‐
+       tophe/>,  Stéphan Rafin <stephan.rafin@laposte.net>, Thierry Vignaud <tvignaud@mandriva.com>, François Micaux, Alain
+       Portal <aportal@univ-montp2.fr>, Jean-Philippe  Guérard  <fevrier@tigreraye.org>,  Jean-Luc  Coulon  (f5ibh)  <jean-
+       luc.coulon@wanadoo.fr>,  Julien  Cristau  <jcristau@debian.org>,  Thomas Huriaux <thomas.huriaux@gmail.com>, Nicolas
+       François   <nicolas.francois@centraliens.net>,   Florentin   Duneau   <fduneau@gmail.com>,   Simon   Paillard   <si‐
+       mon.paillard@resel.enst-bretagne.fr>, Denis Barbier <barbier@debian.org>, David Prévot <david@tilapin.org>, Frédéric
+       Hantrais <fhantrais@gmail.com> et Jean-Philippe MENGUAL <jpmengual@debian.org>
+
+       Cette traduction est une documentation libre ; veuillez vous reporter à la  GNU  General  Public  License  version 3
+       ⟨https://www.gnu.org/licenses/gpl-3.0.html⟩  concernant  les conditions de copie et de distribution. Il n'y a aucune
+       RESPONSABILITÉ LÉGALE.
+
+       Si vous découvrez un bogue dans la traduction de cette page de manuel, veuillez envoyer un  message  à  debian-l10n-
+       french@lists.debian.org ⟨⟩.
+
+Linux                                                  2 février 2018                                               READ(2)
+LSEEK(2)                                        Manuel du programmeur Linux                                        LSEEK(2)
+
+NOM
+       lseek - Positionner la tête de lecture/écriture dans un fichier
+
+SYNOPSIS
+       #include <sys/types.h>
+       #include <unistd.h>
+
+       off_t lseek(int fd, off_t offset, int whence);
+
+DESCRIPTION
+       lseek()  replace  la description du fichier ouvert associée au descripteur de fichier fd au paramètre offset en sui‐
+       vant la directive whence ainsi :
+
+       SEEK_SET
+              La tête est placée à offset octets.
+
+       SEEK_CUR
+              La tête est placée à son emplacement actuel plus offset octets.
+
+       SEEK_END
+              La tête est placée à la taille du fichier plus offset octets.
+
+       lseek() permet de placer la tête au-delà de la fin du fichier (mais cela ne modifie pas la taille  du  fichier).  Si
+       des  données  sont écrites à cet emplacement, une lecture ultérieure de l'espace intermédiaire (un « trou ») retour‐
+       nera des octets NULL (« \0 ») jusqu'à ce que d'autres données y soient écrites.
+
+   Recherche de données et de trous de fichier
+       Depuis la version 3.1, Linux accepte de plus les valeurs suivantes de whence :
+
+       SEEK_DATA
+              Positionner la tête sur le prochain (supérieur ou égal à offset) emplacement du fichier  contenant  des  don‐
+              nées. Si offset pointe sur des données, la tête est placée sur offset.
+
+       SEEK_HOLE
+              Positionner  la tête sur le prochain (supérieur ou égal à offset) trou du fichier. Si offset pointe au milieu
+              d'un trou, la tête est placée sur offset. S'il n'y a pas de trou après offset, la tête est positionnée  à  la
+              fin du fichier (c'est-à-dire qu'il y a un trou implicite à la fin de tous les fichiers).
+
+       Dans les deux cas précédents, lseek() échoue si offset pointe après la fin du fichier.
+
+       Ces  opérations permettent aux applications d'établir une projection des trous dans un fichier fractionné. Cela peut
+       servir aux applications du type outils de sauvegarde, qui peuvent économiser de l'espace lors de la création de sau‐
+       vegardes et conserver les trous, si elles disposent d'un mécanisme permettant de trouver les trous.
+
+       Pour ces opérations, un trou est une suite de zéros qui n'a (normalement) pas été allouée au stockage sous-jacent du
+       fichier. Cependant, un système de fichiers n'est pas forcé de signaler les trous, donc ces opérations ne  permettent
+       pas  de  garantir  la  projection  de l'espace de stockage vraiment alloué à un fichier (de plus, une suite de zéros
+       vraiment écrite sur le stockage sous-jacent pourrait ne pas être signalée comme un trou). La plus simple implémenta‐
+       tion  de  ses opérations pour un système de fichiers, serait avec SEEK_HOLE renvoyant toujours la position de fin de
+       fichier, et SEEK_DATA renvoyant toujours offset (c'est-à-dire, même si offset pointe à l'emplacement d'un  trou,  la
+       suite de zéros peut être considérée comme des données).
+
+       La  macro  de  test  de  fonctionnalités  _GNU_SOURCE doit être définie pour accéder aux définitions de SEEK_DATA et
+       SEEK_HOLE depuis <unistd.h>.
+
+       Les opérations SEEK_HOLE et SEEK_DATA sont prises en charge avec les systèmes de fichiers suivants :
+
+       –  Btrfs (depuis Linux 3.1)
+
+       –  OCFS (depuis Linux 3.2)
+
+       –  XFS (depuis Linux 3.5)
+
+       –  ext4 (depuis Linux 3.8)
+
+       –  tmpfs(5) (depuis Linux 3.8)
+
+       –  NFS (depuis Linux 3.18)
+
+       –  FUSE (depuis Linux 4.5)
+
+       –  GFS2 (depuis Linux 4.15)
+
+VALEUR RENVOYÉE
+       lseek(), si elle réussit, renvoie le nouvel emplacement, mesuré en  octets  depuis  le  début  du  fichier.  En  cas
+       d'échec, la valeur (off_t) -1 est renvoyée, et errno contient le code d'erreur.
+
+ERREURS
+       EBADF  fd n'est pas un descripteur de fichier ouvert.
+
+       EINVAL Soit whence n'est pas valable, soit la position demandée serait négative, ou après la fin d'un périphérique.
+
+       ENXIO  whence vaut SEEK_DATA ou SEEK_HOLE, et offset est après la fin du fichier, ou whence vaut SEEK_DATA et offset
+              est dans un trou à la fin du fichier.
+
+       EOVERFLOW
+              La position résultante dans le fichier ne peut être représentée dans un off_t.
+
+       ESPIPE fd est associé à un tube (pipe), un socket ou une file FIFO.
+
+CONFORMITÉ
+       POSIX.1-2001, POSIX.1-2008, SVr4, 4.3BSD.
+
+       SEEK_DATA et SEEK_HOLE sont des extensions non normalisées existant aussi sous Solaris, FreeBSD  et  DragonFly  BSD.
+       Leur intégration est proposée pour la prochaine révision de POSIX (Issue 8).
+
+NOTES
+       Consultez  open(2)  pour  en savoir plus sur la relation entre les descripteurs de fichiers, les descriptions de fi‐
+       chiers ouverts et les fichiers.
+
+       Si l'attribut d'état du fichier O_APPEND est positionné sur la description du fichier ouvert, une opération write(2)
+       déplace toujours la position dans le fichier à la fin du fichier, indépendamment de l'utilisation de lseek().
+
+       Le type de données off_t est un type de données entier signé spécifié par POSIX.1.
+
+       Certains  périphériques ne permettent pas de positionnement direct, POSIX ne précise quels périphériques doivent gé‐
+       rer lseek().
+
+       Sous Linux, l'utilisation de lseek() sur un périphérique terminal échoue avec l'erreur ESPIPE.
+
+VOIR AUSSI
+       dup(2), fallocate(2), fork(2), open(2), fseek(3), lseek64(3), posix_fallocate(3)
+
+COLOPHON
+       Cette page fait partie de la publication 5.10 du projet man-pages Linux. Une description du projet et  des  instruc‐
+       tions  pour  signaler  des  anomalies  et  la  dernière  version  de  cette  page  peuvent être trouvées à l'adresse
+       https://www.kernel.org/doc/man-pages/.
+
+TRADUCTION
+       La traduction française de cette page de manuel a été  créée  par  Christophe  Blaess  <https://www.blaess.fr/chris‐
+       tophe/>,  Stéphan Rafin <stephan.rafin@laposte.net>, Thierry Vignaud <tvignaud@mandriva.com>, François Micaux, Alain
+       Portal <aportal@univ-montp2.fr>, Jean-Philippe  Guérard  <fevrier@tigreraye.org>,  Jean-Luc  Coulon  (f5ibh)  <jean-
+       luc.coulon@wanadoo.fr>,  Julien  Cristau  <jcristau@debian.org>,  Thomas Huriaux <thomas.huriaux@gmail.com>, Nicolas
+       François   <nicolas.francois@centraliens.net>,   Florentin   Duneau   <fduneau@gmail.com>,   Simon   Paillard   <si‐
+       mon.paillard@resel.enst-bretagne.fr>, Denis Barbier <barbier@debian.org>, David Prévot <david@tilapin.org>, Frédéric
+       Hantrais <fhantrais@gmail.com> et Jean-Philippe MENGUAL <jpmengual@debian.org>
+
+       Cette traduction est une documentation libre ; veuillez vous reporter à la  GNU  General  Public  License  version 3
+       ⟨https://www.gnu.org/licenses/gpl-3.0.html⟩  concernant  les conditions de copie et de distribution. Il n'y a aucune
+       RESPONSABILITÉ LÉGALE.
+
+       Si vous découvrez un bogue dans la traduction de cette page de manuel, veuillez envoyer un  message  à  debian-l10n-
+       french@lists.debian.org ⟨⟩.
+
+Linux                                                   13 août 2020                                               LSEEK(2)

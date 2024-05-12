@@ -1,0 +1,20 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <dirent.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+int main(int argc, char* argv[]){
+    //en premier on vérifie si le nb d'argument est correct
+    if (argc!=3){
+        printf("Nombre d'arguments incorrect, différent de 3");
+        exit(1);
+
+    }
+    //une fois que la commande est bien écrite,
+    //le texte à trouver ou pas 
+    char* texte= 
+
+}

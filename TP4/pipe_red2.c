@@ -17,10 +17,11 @@ void raler(const char *msg)
 
 int main(int argc, char *argv[])
 {
-    if (argc != 2)
+    if (argc < 2)
     {
         fprintf(stderr, "Au moins %d arguments, dont votre nom ", 2);
     }
+
     int tube1[2], tube2[2];
     int pid1, pid2, pid3;
 
@@ -33,14 +34,12 @@ int main(int argc, char *argv[])
     }
 
     pid1 = fork(); // crée le premier fils
-    if (pid1 == -1)
-    {
-        raler("fork1");
-    }
-    else if (pid1 == 0)
-    {
-        // on écrit dans le tube
-
+    switch (pid1){
+        case -1:
+            raler("fork1");
+            break;
+        case 0:
+            //n écrit dans le tube
         // FERMER TOUTES LES ENTREES INUTILES
         close(tube1[0]);
         // close(tube2[0]);
@@ -48,28 +47,32 @@ int main(int argc, char *argv[])
         dup2(tube1[1], STDOUT_FILENO); // on écrit normalement sur la sortie standard
         close(tube1[1]);
         execlp("ps", "ps", "eaux", NULL);
+        break;
+
     }
 
 /*TUBE 2*/
+
     if (pipe(tube2) == -1)
     {
         raler("pipe2");
     }
+
     pid2 = fork();
-    if (pid2 == -1)
+    switch (pid2)
     {
+    case -1:
         raler("fork");
-    }
-    else if (pid2 == 0)
-    {
+        break;
+    case 0:
         // lecteur num 1
         close(tube1[1]);
         close(tube2[0]); //fermer tous les paramètres inutiles  pour ce processus
         //close(tube2[1]); non car on doitrediriger la sortie standard vers cette entrée
 
-        dup2(tube1[0], STDIN_FILENO); // son entrée standard est l'ectremite en lecture du tube
+        dup2(tube1[0], STDIN_FILENO); // son entrée standard est l'ectremite en lecture du tube 1
         close(tube1[0]);
-        dup2(tube2[1], STDOUT_FILENO);
+        dup2(tube2[1], STDOUT_FILENO); //sa sortie standard est l'estremté en écriture su tube n 2
         close(tube2[1]);
                                // ensuite on ferme l'entrée ici ?
         execlp("grep", "grep", argv[1], NULL); // il exécute sa commande
@@ -91,24 +94,34 @@ int main(int argc, char *argv[])
     close(tube1[0]);
     close(tube1[1]); //le père ferme directement le tube avant de créer le troisème processus. 
 
-    pid3 = fork(); // lecteur num 2 dernier wc
-    if (pid3 == -1)
-    {
-        raler("fork3");
-    }
-    else if (pid3 == 0)
-    {
-        close(tube2[1]);
 
-        dup2(tube2[0], STDIN_FILENO); // normalement il lit sur l'entrée standard
-        close(tube2[0]);
-        execlp("wc", "wc", "-l", NULL);
+
+    pid3 = fork(); // lecteur num 2 dernier wc
+    switch(pid3){
+        case -1:
+            raler("fork3");
+            break;
+        case 0:
+            close(tube2[1]);
+
+            dup2(tube2[0], STDIN_FILENO); // son entrée devient l'extremite en lecture du tube2
+            close(tube2[0]);
+            execlp("wc", "wc", "-l", NULL);
+            break;
+
+
     }
+    
+    
     
      //le père attend la fin des deux premiers processus
     
     close(tube2[0]);
     close(tube2[1]);
+
+    wait(NULL);
+    wait(NULL);
+    wait(NULL);
 
 
 

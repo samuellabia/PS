@@ -30,7 +30,10 @@ int main(){
     sigaction(SIGUSR1,&s,NULL); //le handler réagit à SIGUSR1
 
     //usage de sigsuspend
-    sigsuspend(&masque); //le programme attend les signaux non masqués, ici aucun signal n'est masqué 
+    if (!signal_recu){
+        sigsuspend(&masque); //le programme attend les signaux non masqués, ici aucun signal n'est masqué 
+    }
+    
 
 
 

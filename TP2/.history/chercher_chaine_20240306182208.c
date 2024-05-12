@@ -1,0 +1,90 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <dirent.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+
+void raler (const char * msg)
+{
+    perror (msg);
+    exit (EXIT_FAILURE);
+}
+
+
+void cherche_chaine(char* cheminDossierCourant){
+    int trouve=1; //variable qui servira à l'affichage du fichier
+    //le texte à trouver ou pas s'il n'existe pas 
+    ssize_t n ; //pour appeler  la fonction read 
+    char* texte= argv[1]; // qui est le premier argument après le nom du programme
+
+    //le dossier dans lequel effectuer une recherche récursive
+    DIR rep; //pour ouvrir le répertoire et lire ses entrées
+    struct dirent *repertoire; //obtenir des informations sur chaque entrée de répertoire
+
+    int fichier_regulier; //ourvrir le fichier à lire
+    struct stat infos; //les informations du fichier à lire, régulier ou non
+    //quand on arrive à lire correctement le répertoire et garder les informations dans la structure repertoire
+    while((repertoire=readdir(rep))!=NULL){
+        //on appelle stat pour savoir s'il s'agit d'un fichier ou d'un répertoire
+        if((stat(repertoire->d_name,&infos))==-1){
+            raler(stat); 
+        }
+
+        if(S_ISREG(infos.st_mode)){ 
+            //cas fichier régulier
+            if(fichier_regulier=open(repertoire->d_name,O_RDONLY)){
+                raler(open);
+            } 
+            //on ouvre le fichier en mode lecture
+            //on doir lire des paquets de la taille du texte sinon on aura à incrémenter à chaque fois pour un caractère, ce qui prend beaucoup de temps
+            taille_texte=strlen(texte); //on stocke la taille du texte et on crée un tableau pour le buffer
+            char buffer[taille_texte];
+            //si la lecture se passe mal
+            n=read(fichier_regulier,buffer,taille_texte)==-1
+            if (n==-1){
+                raler("read");
+            }
+
+            //boucle de lecture et de comparaison
+            while(n>0){
+                //si les deux chaines ne sont pas égales
+                if (strcmp(buffer,texte)!=0){
+                    trouve=0;
+                }
+            }
+            //on vérifie la valeur de trouvé
+
+
+            
+
+        //on lit le fichier
+
+        } 
+        else{ 
+            //cas dossier
+            cherche_chaine(repertoire->d_name); //on appelle récursivement la méthode
+
+
+        }
+
+    }
+
+}
+
+
+int main(int argc, char* argv[]){
+    //en premier on vérifie si le nb d'argument est correct
+    if (argc!=3){
+        printf("Nombre d'arguments incorrect, différent de 3");
+        exit(1);
+
+    }
+
+    //UNE fois que la commande est bien écrite,
+    
+
+
+}

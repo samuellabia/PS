@@ -13,27 +13,22 @@ void raler (const char * msg)
 }
 
 int fork2(int n){
-//pid_t tabprocess[n];
     pid_t pid,p;
 
     int raison;
-    //cr&er n processus de processu numérotés de i à n61;
-    //int tabprocess[n];
-    for (int i=0;i<n;i++){
-        pid=fork();
+    for (int i=0;i<n;i++){  
+        pid=fork();  //on crée n processus
         if (pid==-1){
             raler("fork");
         }
         else if (pid==0){
-            //tabprocess[i]=getpid();
-            //printf("Fils %d:,pid: %d\n",i,tabprocess[i]);
-            exit(i); //code de retour qui correpond à l'ordre de lancement
+            exit(i);
 
         }
     }
 
     for (int i=0;i<n;i++){
-        if ((p=wait(&raison))==-1){
+        if ((p=wait(&raison))==-1){ //il attend chacun de ses fils, wait renvoie 
             raler("wait");
 
         }
@@ -48,11 +43,10 @@ int fork2(int n){
             else{
                 printf ( "autre raison\n" ) ;
             }
-            printf("Le pid de mon fils est %d\n",p);
-            printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
-
 
         }
+        printf("Le pid de mon fils est %d\n",p);
+        printf("Le code de retour de mon fils est %d\n",WEXITSTATUS(raison));
     }
     return 0;
 }
@@ -67,16 +61,3 @@ int main(int argc, char* argv[]){
     return 0;
 }
 
-    /*switch(pid){
-            case -1:
-            raler("fork");
-            case 0:
-            printf("Je suis le fils numéro %d:\n",i);
-            exit(i); //code correspondant à l'ordre de lancement
-
-
-
-    
-        }
-
-    }*/

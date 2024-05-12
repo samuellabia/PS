@@ -1,0 +1,31 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <dirent.h>
+#include <string.h>
+#include <sys/types.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+
+void PrintFichierAvecTexte(char* cheminDossierCourant){
+    //le texte à trouver ou pas s'il n'existe pas 
+    char* texte= argv[1]; // qui est le premier argument après le nom du programme
+
+    //le dossier dans lequel effectuer une recherche récursive
+    DIR rep; //pour ouvrir le répertoire et lire ses entrées
+    struct dirent *repertoire;
+
+}
+int main(int argc, char* argv[]){
+    //en premier on vérifie si le nb d'argument est correct
+    if (argc!=3){
+        printf("Nombre d'arguments incorrect, différent de 3");
+        exit(1);
+
+    }
+
+    //UNE fois que la commande est bien écrite,
+    
+
+
+}

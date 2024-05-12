@@ -1,0 +1,29 @@
+#QUESTION1
+
+1.L'écoute active est une méthode qui vérifie continuellement la présence d'un signal , par ex:  une boucle infinie , while(1)
+,l'écoute passive quant à elle consiste à demander au noyau de mettre le processus en sommeil, avec l'usage de la fonction sigsuspend()
+
+2.La meilleure est l'écoute passive car elle ne monopolise pas le temps de CPU. 
+
+#QUESTION2
+
+1. C'est parce que ces fonctions peuvent ne pas s'exécuter correctement car elles réagissent au signal émis.
+2.On doit bloquer les signaux dans le main avant sigsuspend pour ne pas les manquer lors d'une éventuelle condition de course.
+
+3. La section critique est la partie du code ou l'on masqu temporaiement le signal à traiter pour qu'il éviter une condition de course.
+4. Elle est contenue entre les deux fonctions sigprocmask
+
+
+#QUESTION3
+Les signaux dont il est impossible de modifier l'action sont SIGKILL et SIGSTOP car s'ils sont rédéfinis il n'yaura plus de moyens pour temrminer un processus.
+Ce qui crée potentiellement des processus immortels.
+
+#QUESTION4
+
+
+
+
+
+
+
+

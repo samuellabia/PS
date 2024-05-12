@@ -58,14 +58,15 @@ int main()
     case 0:
         close(tube[1]);
         read(tube[0], recu, sizeof(recu)); // revoir fonctions read et writes
-        printf("%s\n", recu);              // il affiche le message
-        close(tube[0]);
+        printf("%s\n", recu);              // il affiche le message recu
+
+        close(tube[0]); //on ferrme l'extremite utilisée
         exit(0);
         break;
     }
 
-    close(tube[0]);
-    // close(tube[1]);
+    close(tube[0]); //qu'on le ferme ou pas cela ne change rien 
+    close(tube[1]); //qu'on le ferme oupas cela n'affecte pas le programme mais bonne pratique
     if (waitpid(fils1, &statut1, 0) == -1)
     {
         raler("wait fils 1");

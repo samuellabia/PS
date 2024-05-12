@@ -61,7 +61,8 @@ Tester votre programme en vérifiant que les deux fichiers sont identiques (comm
 
 ## Exercice 2
 
-Écrire le programme `cp_std` qui recopie le contenu du premier fichier dans le second fichier passé en paramètre, mais en utilisant cette fois les fonctions de bibliothèque `fgetc()` et `fputc()`.
+Écrire le programme `cp_std` qui recopie le contenu du premier fichier dans le second fichier passé en paramètre, mais en utilisant cette fois les fonctions de bibq
+liothèque `fgetc()` et `fputc()`.
 
 ```sh
 ./cp_std <fichier1> <fichier2>
@@ -119,6 +120,7 @@ Vérifier à l'aide de la commande `cmp` qu'un fichier inversé deux fois est bi
 ```sh
 ./cp_rev <fichier1> <fichier2> 
 ```
+
 
 **Questions :**
 

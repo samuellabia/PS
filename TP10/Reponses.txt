@@ -1,0 +1,9 @@
+#EXERCICE1
+1.Pour éviter les cas où un signal pourrait être délivré avant que le gestionnaire approprié ne soit en place dans le processus fils. Si le gestionnaire n'est pas configuré avant fork(), il y a un risque que le processus fils hérite du gestionnaire par défaut pour ce signal, ce qui peut ne pas être le comportement souhaité.
+2.Si sigaction est appelé dans le processus fils, cela pourrait entraîner des problèmes de concurrence, car le fils pourrait potentiellement recevoir un signal avant que son gestionnaire ne soit correctement configuré. Cela peut conduire le fils à exécuter le gestionnaire par défaut pour ce signal, ce qui peut ne pas être le comportement souhaité.
+
+
+
+
+
+

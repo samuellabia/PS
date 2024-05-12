@@ -14,7 +14,7 @@ void raler (const char * msg)
 
 int  main (int argc,char *argv[])
 {
-    int fd1 , fd2; //éléments à récupérer
+    int fd1 , fd2; //fichiers  à récupérer
     char c;
     ssize_t n ;
 
@@ -27,7 +27,7 @@ int  main (int argc,char *argv[])
         raler("erreur lors de l'ouverture du fichier");
     }
     //else
-    fd2=open(argv[2],O_WRONLY|O_CREAT,0666); //ouverture en mode écriture avec création s'il n'exite pas encore
+    fd2=open(argv[2],O_WRONLY|O_CREAT); //ouverture en mode écriture avec création s'il n'exite pas encore
     if (fd2==-1){
             raler("erreur ouvertur de du fichier 2");
 

@@ -1,10 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <time.h>       // for time()
-#include <unistd.h>     // for sleep()
+#include <time.h>       
+#include <unistd.h>    
 
 int  main (int argc,char *argv[]){
-    //stime_t=time(NULL);
     if (argc!=3){
 
         fprintf(stderr,"Usage: %s <source_file> <destination_file>\n", argv[0]);
@@ -21,7 +20,7 @@ int  main (int argc,char *argv[]){
 
     }
     if (destination==NULL ){
-        perror("Erreur de lecture du fichier destination");
+        perror("Erreur ouverture du fichier destination");
         fclose(source);
         //fclose(destination);
         exit(EXIT_FAILURE);

@@ -1,0 +1,11 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+int maint(){
+
+    int tab[4]={1,2,3,4};
+
+    char* ptr=(char*) tab; //je crée  un pointeur sur un char à part
+    printf(*(ptr+2))
+
+}

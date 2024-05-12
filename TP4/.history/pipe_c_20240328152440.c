@@ -1,0 +1,100 @@
+#include <sys/stat.h>
+#include <fcntl.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+void raler (const char * msg)
+{
+    perror (msg);
+    exit (EXIT_FAILURE);
+}
+
+int main(){
+    char msg1[]="Je suis le fils 1 et je transmets ce message à mon frère";
+    char recu[4096];
+    int pid1;
+    int pid2;
+
+    int statut1;
+    int statut2;
+    
+    int tube[2];
+    if (pipe(tube)==-1){
+        raler("pipe");
+    }
+
+    pid1=fork();  //2 forks on crée deux processus fils
+    pid2=fork();
+
+    switch (pid1){
+        case -1:
+            raler("fork");
+        case 0:
+        close(tube[0]);
+        write(tube[1],msg1,sizeof(msg1));
+        close(tube[1]);
+
+        exit(0);
+
+    
+
+    }
+
+
+    
+    switch (pid2){
+    case -1:
+        raler("fork");
+
+    case 0:
+        close(tube[1]);
+        read(tube[0],recu, sizeof(recu));
+        printf("%s\n",recu);
+        close(tube[0]);
+        exit(0);
+
+    
+    default:
+        break;
+        if(wait(&statut1)==-1 ){
+            raler("wait fils 1");
+        }
+
+        if (wait(&statut2)==-1){
+            raler("wait fils2");
+
+        }
+
+        else{
+            if ( WIFEXITED ( statut1 )){
+                printf ( "exit(%d)\n " , WEXITSTATUS ( statut2 )) ;
+
+            }
+            if ( WIFEXITED ( statut2 )){
+                printf ( "exit(%d)\n " , WEXITSTATUS (statut2)) ;
+            }
+
+            else if ( WIFSIGNALED ( statut2 ))
+                printf ( "signal % d\n " , WTERMSIG ( statut2 ));
+            
+             else if ( WIFSIGNALED ( statut1 ))
+                printf ( "signal % d\n " , WTERMSIG ( statut1 )); 
+            
+            else
+                printf ( "autre raison\n" ) ;
+
+            
+
+
+        }
+        printf("Le code de retour de mes fils sont:%d  %d\n",statut1,statut2);
+        
+
+    }
+    return 0;
+
+}

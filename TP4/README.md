@@ -95,7 +95,7 @@ Vous écrirez trois versions de ce programme (voir schéma ci-dessous) :
 * `pipe_red1c.c` : le programme crée deux processus fils, le premier fils est l'écrivain, le second fils est le lecteur, le père attend la terminaison de ses deux fils.
 
 
-![Stratégies](pipe.svg)
+![Stratégies][def]
 
 
 ## Exercice 3 - Redirections (2)
@@ -109,3 +109,5 @@ ps eaux | grep "ˆ<nom>" | wc -l
 Le programme crée trois processus fils ; chaque processus fils exécute une commande. Après la création des fils, le père attend leur terminaison.
 
 Le nom sera donné par l’utilisateur en argument du programme, ou prendra la valeur de la variable d’environnement `USER` par défaut. 
+
+[def]: pipe.svg

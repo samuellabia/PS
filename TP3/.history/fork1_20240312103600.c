@@ -1,0 +1,50 @@
+#include <sys/types.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+void raler (const char * msg) 
+{
+    perror (msg);
+    exit (EXIT_FAILURE);
+}
+
+
+int main(){
+    int pid_f;
+    int pid_p;
+    int raison;
+    int v;
+
+
+
+    switch(v=fork()){
+        case -1:
+        raler("fork");
+
+        case 0: //cas du
+        pid_f=getpid();
+        print("Je suis le fils, mon pid est %d\n. Celui de mon parent est %d" ,pid_f,getppid());
+        exit(pid_f);
+
+
+        //afficihe le numéro du père et le sien
+        //se termine en returnant le dernier numéro de son pid
+
+        default: //cas du père 
+            if wait()
+
+        print("Je suis le père et mon ")
+        //le père affiche son numéro de PID ainsi que celui de son fils, attend la terminaison du fils puis affiche le code de retour du fils.
+
+
+
+
+
+
+    }
+
+
+}

@@ -28,66 +28,64 @@ int main(int argc, char* argv[]){
     char tampon[4096];
     int carFils=0;
     int carPere=0;
+    int nbCarFils=0;
+    int nbCarPere=0;
 
-    //on crée les processus 
     switch(pid=fork()){
         case -1:
-        raler("fork");
+            raler("fork");
 
         case 0:
-        
-        /*if (read(fd,tampon,sizeof(tampon))==-1){
-            raler("read");
-        }*/
-        while((carFils=(read(fd,tampon,sizeof(tampon))))>0){ //on lit les caractères de ce fichier qu'on place dans  le tampon
+            while((carFils=(read(fd,tampon,sizeof(tampon))))>0){ //on lit les caractères de ce fichier qu'on place dans  le tampon
             if (write(1,tampon,carFils)==-1){ //1 est le descripteur de la sortie standard. on écrit sur la sortie standard
                 raler("write");
             }
-        
-        }
-        if (carFils==-1){
-                raler("read");
+            nbCarFils+=carFils;
             }
-        /*if (close(fd)==-1){
-            raler("close Fils");
-        }*/
+            if (carFils==-1){
+                    raler("read");
+            }
+            break;
 
-        default:  
-        while((carPere=(read(fd,tampon,sizeof(tampon))))>0){
+        
+            
+        default:
+            while((carPere=(read(fd,tampon,sizeof(tampon))))>0){
             if (write(1,tampon,carPere)==-1){
                 raler("write");
             }
+            nbCarPere+=carPere;
         
 
-        }
+            }
 
-
-        if (carPere==-1){
+            if (carPere==-1){
                 raler("read");
-        }
-        
-        if (wait(&raison)==-1){
-            raler("wait");
-        }
-        else{
-            if ( WIFEXITED ( raison )){
-                printf ( "exit(%d)\n " , WEXITSTATUS ( raison )) ;
+            }
+            
+            if (wait(&raison)==-1){
+                raler("wait");
+            }
+            else{
+                if ( WIFEXITED ( raison )){
+                    printf ( "exit(%d)\n " , WEXITSTATUS ( raison )) ;
+
+                }
+                else if ( WIFSIGNALED ( raison ))
+                    printf ( "signal % d\n " , WTERMSIG ( raison )) ;
+                else
+                    printf ( "autre raison\n" ) ;
 
             }
-            else if ( WIFSIGNALED ( raison ))
-                printf ( "signal % d\n " , WTERMSIG ( raison )) ;
-            else
-                printf ( "autre raison\n" ) ;
-
+    }
+            //une fois que le processus fils se termine on ferme le fichier 
+            if (close(fd)==-1){
+                raler("close Pere");
             }
-
-
-        if (close(fd)==-1){
-            raler("close Pere");
-        }
-    
+    int tot=nbCarFils+nbCarPere;
+    //printf("Nombre de carcatères lus au total: %d",nbCarFils+nbCarPere);
+    //write(1,&tot,sizeof(int));
+    fprintf(stderr, "%d\n", tot);
     return 0;
-
-} //fork 
 
 }

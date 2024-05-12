@@ -57,18 +57,18 @@ Vous vous appuierez sur les bonnes pratiques vues en cours :
 6. Que se passe-t-il si le programme reçoit un signal masqué par le masque de `sigsuspend` (par exemple `SIGUSR1`) ?
 
 
-
 ## Exercice 3 : compteur
 
-Écrivez le programme `compteur.c` qui incrémente et affiche un compteur à chaque fois qu’il reçoit le signal `SIGINT`. Au bout de 5 fois, il doit s’arrêter. L’incrémentation et l’affichage du compteur ne doivent pas être réalisés dans la fonction traitante (handler) (vous utiliserez une variable globale de type `volatile sigatomic_t`, comme vu en cours, et vous mettrez en place une section critique).
+Écrivez le programme `compteur.c` qui incrémente et affiche un compteur à chaque foisqu’il reçoit le signal `SIGINT`. Au bout de 5 fois, il doit s’arrêter. L’incrémentation et l’affichage du compteur ne doivent pas être réalisés dans la fonction traitante (handler) (vous utiliserez une variable globale de type `volatile sigatomic_t`, comme vu en cours, et vous mettrez en place une section critique).
 Vous prendrez garde de masquer le signal `SIGINT` dans le `main` pendant la section critique.
 
-## Exercice 4 : liste des signaux
 
+## Exercice 4 : liste des signaux
 Écrivez un programme qui attend l’arrivée d’un signal (entre 1 et 31), affiche sa signification (par exemple : `illegal instruction` pour `SIGILL`)  puis se termine.
 Vous pouvez utiliser la fonction de bibliothèque `psignal` pour afficher la signification d’un signal.
 L'affichage ne se fera pas dans la fonction traitante.
 Vous testerez votre programme avec la commande `kill`.
+
 
 **Question :**
 

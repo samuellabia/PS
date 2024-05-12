@@ -1,0 +1,64 @@
+
+#include <stdlib.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <fcntl.h>
+#include <sys/wait.h>
+/* vous n'avez normalement pas besoin de plus */
+
+/* gestion des erreurs */
+void raler (const char * msg)
+{
+    perror (msg);
+    exit (EXIT_FAILURE);
+}
+#define CHECK(op) do { if ((op) == -1) raler (#op); } while (0)
+
+
+int main (int argc, char * argv [])
+{
+    int tube1[2];
+    int tube2[2];
+    int p1,p2,p3;
+    if (argc != 4)
+    {
+        fprintf (stderr, "Usage: %s entree rebut sortie\n", argv[0]);
+        exit (EXIT_FAILURE);
+    }
+    int p1, p2, p3;
+    if (pipe(tube1)==-1){
+        raler("pipe"); 
+    }
+
+    //crée le premier processus:
+    p1=fork();
+    if (p1==-1){
+        raler("fork1");
+    }
+
+    else if (p1==0){
+        close(tube1[0]);//ferme le tube en lecture 
+
+        dup2(tube1[1],STDOUT_FILENO)
+        execlp("tr","tr","#","01"); //exécute la commande 
+
+
+        //exécute le programme standard "tr" avec les arguments ".#" et "01"
+
+        //redirige son entrée standard vers le fichier entree
+        //redirige sa sortie standard vers le coté en écriture du tube T12
+    }
+
+
+
+   
+    /*
+      argv[1] : nom du fichier entree
+      argv[2] : nom du fichier rebut
+      argv[3] : nom du fichier sortie
+    */
+
+    /* à vous d'écrire le reste */
+
+
+}

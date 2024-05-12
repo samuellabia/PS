@@ -1,0 +1,26 @@
+#include <sys/types.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <unistd.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <sys/wait.h>
+
+void raler (const char * msg) 
+{
+    perror (msg);
+    exit (EXIT_FAILURE);
+}
+
+int fork2(int n){
+    //cr&er n processus de processu numérotés de i à n61;
+    //int tabprocess[n];
+    for (int i=0;i<n;i++){
+        pid=fork();
+        case  //chaque processus est contenu dans le tableau?
+
+
+    }
+
+
+}

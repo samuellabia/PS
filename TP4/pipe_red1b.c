@@ -22,7 +22,7 @@ int main(){
         raler("pipe");
     }
 
-    //on crée un processus
+    //on crée un processus fils
     pid=fork();
     switch (pid){
         case -1:
@@ -30,11 +30,11 @@ int main(){
             break;
         case 0:
             //écrivain ls -l utilise tube[1]
-            if (close(tube[0])==-1){//ferme l'extrémité en lecture
+            if (close(tube[0])==-1){ //ferme l'extrémité en lecture tube [0]
                 raler("close tube[0]");
-            } 
-            
-            dup2(tube[1],STDOUT_FILENO);//une redirection , sortie stanrad vers l'ectremité en écriture
+            }
+
+            dup2(tube[1],STDOUT_FILENO);//sortie stanrad devientl'ectremité en écriture
             execlp("ls","ls","-l",NULL); //exécute sa commande mais tube[1]
 
             if(close(tube[1])==-1){
@@ -45,10 +45,10 @@ int main(){
         default:
         //lecteur wc -l utilise tube[0]
            
-            if (close(tube[1])==-1){
+            if (close(tube[1])==-1){ //ferme l'extrmité en écriture
                 raler("close tube[1]");
 
-            } //ferme l'extrmité en écriture
+            } 
 
             dup2(tube[0],STDIN_FILENO); //notre entrée standard est l'extremité en lecture tu tube
             execlp("wc", "wc","-l",NULL);

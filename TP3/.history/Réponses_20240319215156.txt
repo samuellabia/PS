@@ -1,0 +1,7 @@
+#run.c
+
+1. Il faut utiliser execvp avec char* argv[] décalé d'une adresse  car le nom du programme  est aussi compté: ce qui ne m'intéresse pas
+2. Le processus fils renvoie 1 quuand la commande existe mais que son non. Par exemple en faisant ./run wc -l fichier avec fichier qui n'existe pas dans le dossier danns lequel j'exécute la commande
+
+
+#fork3.c

@@ -1,20 +1,24 @@
-# Définir le compilateur
-CC = gcc
+# Liste des fichiers .c
+SRC = $(wildcard *.c)
 
-# Définir les options de compilation
-CFLAGS = -Wall -Wextra -Werror
+# Liste des exécutables
+EXEC = $(SRC:.c=)
 
-# Trouver tous les fichiers .c dans le répertoire courant
-SOURCES = $(wildcard *.c)
+# Options de compilation
+CFLAGS = -Wall -Wextra
 
-# Générer les noms des fichiers exécutables
-EXECUTABLES = $(SOURCES:.c=)
+# Règle par défaut
+all: $(EXEC)
 
-all: $(EXECUTABLES)
-
+# Règle pour les exécutables
 %: %.c
-	$(CC) $(CFLAGS) -o $@ $<
+	$(CC) -o $@ $< $(CFLAGS)
 
+# Règle pour exécuter les exécutables
+run: $(EXEC)
+	for exec in $^; do ./$$exec; done
+
+# Règle pour nettoyer les fichiers générés
 clean:
-	rm -f $(EXECUTABLES)
+	rm -f $(EXEC)
 

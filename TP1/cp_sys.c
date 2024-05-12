@@ -14,36 +14,37 @@ void raler (const char * msg)
 
 int  main (int argc,char *argv[])
 {
-    int fd1 , fd2,taille; //int pour les primitives systèmes
+    int fd1 , fd2,taille; //éléments à récupérer
     ssize_t n ;
-    //on ouvre d'abord les fichiers
 
     if (argc!=4){
-        raler("Nombre d'arguments incorrect");
+        printf("Nombre d'arguments incorrect");
+        return 0;
     }
-    fd1=open(argv[1],O_RDONLY); //ouverture des fichiers en mode lecture
+    fd1=open(argv[1],O_RDONLY); //ouverture dU premier  fichier en mode lecture
     if(fd1==-1)
     {
-        raler("erreur lors de l'ouverture du fichier");
+        raler("open fichier 1");
     }
-    //else
-    fd2=open(argv[2],O_WRONLY|O_CREAT,0666); //ouverture en mode écriture avec création
+
+    fd2=open(argv[2],O_WRONLY|O_CREAT,0666); //ouverture  deu second fichier en mode écriture avec création s'il n'exite pas encore
     if (fd2==-1){
-            raler("erreur ouvertur de du fichier 2");
+            raler("open fichier 2");
 
     }
     taille=atoi(argv[3]);//je définis le troisème argument, la taill du buffer
 
     if (taille<1){
-        raler("taille du buffer invalide");
+        printf("taille du buffer invalide");
+        return 0;
         
     }
     char buffer[taille];
 
 
-    while ((n=read(fd1,buffer,taille))>0){ //tant que l'on a pas encore lu tout le fichier
+    while ((n=read(fd1,buffer,taille))>0){ //tant que l'on a pas encore lu tout le fichier, read >0
                 //si l'écriture ne s'est pas bien passée,
-                if (write(fd2,buffer,n)==-1){
+                if (write(fd2,buffer,n)==-1){ //boucle imbriquée car à chaque read correspond un write
                     raler("write");
                 }
     }

@@ -1,0 +1,21 @@
+"fork1
+
+1. Ecrire wait avant le printf du père.
+2. Pour que le fils devienne zombie, il faudrait juste ne pas effectuer de wait dans le cas du père.
+3. Pour que le fils devienne orphelin,
+
+#fork2
+
+1. l'ordre est aléatoire.
+2. Dépend de l'ordonnanceur du système d'exploitation
+
+#run.c
+
+1. Il faut utiliser execvp avec char* argv[] décalé d'une adresse  car le nom du programme  est aussi compté: ce qui ne m'intéresse pas
+2. Le processus fils renvoie 1 quand la commande existe mais que les arguments sont erronés . 
+Par exemple en faisant ./run wc -l fichier avec fichier qui n'existe pas dans le dossier danns lequel j'exécute la commande
+
+
+#fork3.c
+
+1. 
